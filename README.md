@@ -1,50 +1,55 @@
-# Revisión sistemática sobre LLM y RAG en mantenimiento de software
+# Revisión sistemática de LLM y RAG en el mantenimiento y evolución de software
 
-El [manuscrito compilado](Revision_sistematica_LLM_RAG.pdf) sintetiza 145 estudios. La [matriz fuente](https://docs.google.com/spreadsheets/d/1MujWTOGYJGM0f0hAQaUJsE9zlCNbYcQ5dofeS-j2wYk/edit?gid=1413371975#gid=1413371975) contiene 294 registros al 2 de diciembre de 2026.
+El [PDF del artículo](Revision_sistematica_LLM_RAG.pdf) presenta una síntesis de 147 estudios. La [matriz fuente](https://docs.google.com/spreadsheets/d/1MujWTOGYJGM0f0hAQaUJsE9zlCNbYcQ5dofeS-j2wYk/edit?gid=1413371975#gid=1413371975) contiene 294 fichas al corte del 2 de diciembre de 2026.
 
-| Estado analítico | Registros |
+| Decisión en el análisis | Fichas |
 |---|---:|
-| Inclusiones históricas conservadas | 126 |
-| Nuevas inclusiones verificadas contra fuentes primarias | 19 |
-| Preselecciones con revisión por completar | 33 |
+| Inclusiones históricas retenidas | 122 |
+| Inclusiones complementarias verificadas en texto completo | 25 |
+| Excluidas tras revisar las inclusiones históricas | 4 |
+| Excluidas en la identificación complementaria | 4 |
+| Preseleccionadas sin dictamen al corte | 27 |
 | Pendientes de elegibilidad | 112 |
-| Indicios de no elegibilidad | 2 |
-| Exclusiones consignadas | 2 |
 
-Las primeras dos filas forman el denominador de los análisis técnicos. El diagrama conserva el cribado histórico de 484 registros y distingue las 168 fichas añadidas. Las fases históricas cuyos conteos se desconocen se declaran en el artículo y en el checklist.
+Las 147 inclusiones constituyen el denominador de las gráficas. El cribado original contiene 484 entradas y conserva 126 inclusiones originales. El dictamen revisado se registra aparte para que los conteos históricos puedan reproducirse.
 
 ## Compilación
 
-En Overleaf, seleccione pdfLaTeX y establezca **manuscrito.tex** como archivo principal. Localmente, ejecute:
+En Overleaf, seleccione pdfLaTeX y establezca `manuscrito.tex` como archivo principal. En una instalación local de LaTeX:
 
-    latexmk -pdf -interaction=nonstopmode manuscrito.tex
+```sh
+latexmk -pdf -interaction=nonstopmode manuscrito.tex
+```
 
-También puede ejecutar pdfLaTeX, BibTeX y dos pasadas adicionales de pdfLaTeX. El proyecto incluye las siete figuras vectoriales, las tablas generadas y los archivos de cifras que necesita para compilar.
+El repositorio incluye las cinco figuras vectoriales, las tablas generadas y los archivos de cifras requeridos para compilar.
 
 ## Reproducción del análisis
 
-    python -m pip install -r requirements.txt
-    python generar_figuras.py
+Descargue la matriz fuente como XLSX. Con la exportación del corte:
 
-Para regenerar los CSV a partir de la matriz, descargue el archivo como XLSX y ejecute:
+```sh
+python -m pip install -r requirements.txt
+python preparar_datos.py ruta/a/matriz.xlsx
+python generar_figuras.py
+```
 
-    python preparar_datos.py ruta/a/matriz.xlsx
-    python generar_figuras.py
+La segunda llamada reconstruye las fichas analíticas, las decisiones y el resumen de selección. La tercera exporta figuras, cifras, catálogo y tablas desde esos datos y los contrastes cotejados. Puede ejecutar `generar_figuras.py` directamente con los CSV del repositorio.
 
-## Datos y diccionario
+## Datos de respaldo
 
 | Archivo | Contenido |
 |---|---|
-| [estudios.csv](datos/estudios.csv) | Catálogo e identificadores de todas las fichas, fuente, estado original, decisión analítica, edición usada, tarea y familia. |
-| [decisiones.csv](datos/decisiones.csv) | Fuente, fila, decisión y motivo del cribado original. |
-| [verificacion_primaria.csv](datos/verificacion_primaria.csv) | Año y edición comprobados, sección o tabla, enlace al texto y justificación de cada incorporación. |
-| [revision_tareas.csv](datos/revision_tareas.csv) | Categorías revisadas en fichas históricas y celdas que las respaldan. |
-| [codificacion_tecnicas.csv](datos/codificacion_tecnicas.csv) | Etiquetas históricas que se conservaron. Las etiquetas de las incorporaciones se guardan en el archivo de verificación. |
-| [evaluacion_reporte.csv](datos/evaluacion_reporte.csv) | Modelo registrado, benchmarks, señales de entorno, seis puntuaciones y localizadores en la matriz o texto. |
-| [contrastes.csv](datos/contrastes.csv) | Valores cotejados por estudio, unidad, comparador, intervención, condiciones y localizador primario. |
+| [estudios.csv](datos/estudios.csv) | Las 294 fichas con título original y edición, estado original, decisión analítica y localizadores. |
+| [decisiones.csv](datos/decisiones.csv) | Las decisiones y motivos del cribado original. |
+| [resoluciones_elegibilidad.csv](datos/resoluciones_elegibilidad.csv) | Revisión de cuatro inclusiones históricas y de dos candidatos de la ampliación, con su criterio, motivo y fuente. |
+| [verificacion_primaria.csv](datos/verificacion_primaria.csv) | Método, evaluación, fuente y edición de las 25 inclusiones complementarias. |
+| [extraccion_primaria.csv](datos/extraccion_primaria.csv) | Campos cotejados en textos de origen. Un valor vacío no sustituye la clasificación derivada de la ficha. |
+| [evaluacion_reporte.csv](datos/evaluacion_reporte.csv) | Modelo, benchmarks, entornos, modos de validación y puntuaciones con sus localizadores. |
+| [revision_tareas.csv](datos/revision_tareas.csv) y [codificacion_tecnicas.csv](datos/codificacion_tecnicas.csv) | Clasificación histórica y respaldo de casos ambiguos. Las incorporaciones se registran en la verificación primaria. |
+| [contrastes.csv](datos/contrastes.csv) | Comparaciones con unidad, condiciones y localizador en la fuente primaria. |
 | [cadenas_busqueda.txt](datos/cadenas_busqueda.txt) | Cadenas históricas conservadas por el equipo. |
-| [seleccion.json](datos/seleccion.json) y [recuentos.json](datos/recuentos.json) | Conteos de selección, prueba de títulos, características, calidad y sensibilidad. |
+| [seleccion.json](datos/seleccion.json) y [recuentos.json](datos/recuentos.json) | Selección, procedencia consignada, comprobación léxica retrospectiva y conteos de resultados. |
 
-La tarea se toma de la verificación, la revisión de fichas ambiguas, una regla de título o el contexto consignado, siguiendo esa prioridad. La columna **regla_tarea** conserva el origen. Las familias de recuperación y condiciones de evaluación son etiquetas múltiples. El campo **sin asignar** en las figuras indica insuficiencia de evidencia para clasificar la familia.
+La tarea principal toma primero la evidencia primaria. Para los casos históricos, se usan fichas revisadas y reglas de título o contexto. La columna `regla_tarea` informa el origen. Una ficha puede tener varias señales de recuperación, benchmarks o modos de validación. La mención de un benchmark es independiente de la indicación de entorno público.
 
-Para la rúbrica, 0 significa dato ausente en los campos analizados, 1 mención parcial y 2 detalle explícito según las reglas del apéndice C. El máximo es 12. El análisis de sensibilidad usa fichas con seis puntos o más y algún comparador identificado. Las puntuaciones describen el reporte disponible y el campo **respaldo_matriz** permite volver a la información extraída.
+La rúbrica usa 0 para ausencia de evidencia extraída, 1 para mención parcial y 2 para dato explícito. El estado por criterio distingue la falta de información extraída de condiciones documentadas como «no reportado» y «no aplica». El subconjunto de sensibilidad requiere al menos seis puntos y un comparador parcial o explícito. La puntuación describe documentación.

@@ -1,0 +1,16 @@
+numero,modelo,benchmarks,publico,industrial,recursos,validaciones,benchmark,recuperador,comparador,validacion,artefactos,localizador,url
+8,,,0,1,,referencia|humana,2,2,2,2,,"§II, §V y §VI; evaluación offline y encuesta a desarrolladores",https://arxiv.org/pdf/2507.18515
+17,GPT-4 (0613),,1,1,,referencia|humana,2,2,2,2,2,§IV–VII; datos industriales y materiales públicos,https://www.se.cs.uni-saarland.de/publications/docs/TWA+25.pdf
+128,CodeT5,Defects4J|TFix,1,,,ejecucion|referencia,2,2,2,2,2,§3–4; benchmarks y recursos replicables,https://arxiv.org/pdf/2309.06057
+130,,Home Assistant Core,1,,,humana,2,2,2,2,,"§3–4; repositorio Home Assistant, comparaciones y revisión humana",https://www.mdpi.com/2076-3417/16/4/1875
+140,,RepoEval,1,,,referencia,2,2,2,2,2,§3–4; evaluación y disponibilidad del benchmark,https://arxiv.org/abs/2303.12570
+159,Claude-4 Sonnet,SWE-bench Lite,1,,,ejecucion,2,2,2,2,,Tabla 1; incidencia resuelta y comparador directo,https://arxiv.org/html/2503.21710v3
+160,GPT-4o-mini,SWT-bench Lite,1,,,ejecucion,2,,2,2,,§3; Tabla 2; 276 incidencias; comparación Auto-TDD,https://arxiv.org/html/2503.16320v1
+173,GPT-4o-mini; Gemini 1.5 Flash,RepoExec|CoderEval,1,0,,ejecucion,2,2,2,2,2,§3–6; Tabla 2; paquete de replicación indicado,https://arxiv.org/pdf/2503.20589
+181,StarCoder,RepoEval|CrossCodeEval|CrossCodeLongEval,1,0,1,referencia,2,2,2,2,,§4–5; evaluación de calidad y velocidad,https://proceedings.mlr.press/v235/wu24a.html
+206,Codex,,1,0,,referencia,2,2,2,2,2,§2–3; coincidencia exacta; datos y código liberados,https://proceedings.mlr.press/v202/shrivastava23a.html
+207,CodeGen,,1,0,,referencia,2,2,2,2,,§4–6; repositorios Python y coincidencia exacta de código,https://aclanthology.org/2024.lrec-main.305.pdf
+237,DeepSeek-Coder-6.7b-Base,,1,1,1,referencia,2,2,2,2,,§IV; repositorios públicos y entorno de producción; DeepSeek-Coder,https://arxiv.org/pdf/2412.08063
+246,GPT-4; GPT-4o,SWE-bench Lite|CrossCodeEval,1,0,1,ejecucion|referencia,2,2,2,2,2,"§4.1–4.2, Tabla 2, evaluación complementaria y disponibilidad de código",https://arxiv.org/pdf/2410.14684
+251,,CrossCodeEval,1,0,,referencia,2,2,2,2,,"§4; §5.3, Fig. 4; coincidencia exacta por lenguaje",https://arxiv.org/pdf/2406.10018
+277,GPT-4o,SWE-bench Lite,1,0,,ejecucion,2,2,2,2,,Tabla 1 y §5; validación ejecutable,https://arxiv.org/pdf/2411.18015

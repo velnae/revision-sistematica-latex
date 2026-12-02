@@ -1,14 +1,14 @@
 {
   "n_matriz": 294,
   "estados": {
-    "Incluido histórico": 126,
-    "Preseleccionado": 33,
-    "Verificado en esta actualización": 19,
+    "Incluido histórico": 122,
+    "Excluido tras revisión histórica": 4,
+    "Preseleccionado": 27,
+    "Verificado en fuente primaria": 25,
     "Pendiente": 112,
-    "Excluido": 2,
-    "Indicio de no elegibilidad": 2
+    "Excluido": 4
   },
-  "n_principal": 145,
+  "n_principal": 147,
   "n_cribado": 484,
   "cribado": {
     "Incluido": 126,
@@ -40,14 +40,14 @@
   },
   "prueba_lexica_titulo": {
     "historicos": {
-      "n": 126,
+      "n": 122,
       "tres_bloques": 6,
       "ampliada": 14
     },
     "verificados": {
-      "n": 19,
+      "n": 25,
       "tres_bloques": 0,
-      "ampliada": 7
+      "ampliada": 9
     }
   }
 }

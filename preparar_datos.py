@@ -12,15 +12,21 @@ from openpyxl import load_workbook
 
 DATA = Path(__file__).resolve().parent / "datos"
 FAMILIES = ("lexica", "semantica", "estructural", "hibrida")
-MAIN = ("Incluido histórico", "Verificado en esta actualización")
+MAIN = ("Incluido histórico", "Verificado en fuente primaria")
+HISTORICAL_REVIEW = "Excluido tras revisión histórica"
+VALIDATION = ("ejecucion", "referencia", "humana")
 RUBRIC = ("modelo", "benchmark", "recuperador", "comparador", "validacion", "artefactos")
 TASKS = ("Reparación", "Localización de fallos", "Autocompletado", "Refactorización y migración",
          "Pruebas", "Revisión y calidad", "Comprensión y documentación",
-         "Incidencias y requisitos", "Seguridad defensiva", "Asistencia técnica", "Configuración y observabilidad", "Otros / indeterminado")
+         "Incidencias y requisitos", "Seguridad defensiva", "Asistencia técnica", "Configuración y observabilidad",
+         "Implementación en repositorios", "Otros / indeterminado")
 BENCHMARKS = {
     "SWE-bench Lite": r"(?<![a-z])swe[\s-]*bench[\s-]+lite\b",
     "SWE-bench Verified": r"(?<![a-z])swe[\s-]*bench[\s-]+verified\b",
     "SWT-bench Lite": r"swt[\s-]*bench[\s-]+lite\b",
+    "CrossCodeLongEval": r"cross[\s-]*code[\s-]*long[\s-]*eval\b",
+    "CoderEval": r"\bcoder[\s-]*eval\b",
+    "RepoExec": r"\brepo[\s-]*exec\b",
     "Defects4J": r"defects[\s-]*4[\s-]*j\b",
     "HumanEvalFix": r"humaneval[\s-]*fix\b",
     "CrossCodeEval": r"cross[\s-]*code[\s-]*eval\b",
@@ -147,6 +153,15 @@ def status(value, audited):
     raise ValueError(f"Estado de elegibilidad sin correspondencia: {value}")
 
 
+def validation_signals(evaluation):
+    patterns = {
+        "ejecucion": r"fail.to.pass|pass@[1kn]|test suite|unit tests?|pruebas? (?:automatizadas?|unitarias?|funcionales?)|ejecuci[oó]n de pruebas|compilaci[oó]n|errores corregidos",
+        "referencia": r"exact match|coincidencia exacta|edit similarity|similaridad de edici[oó]n|\bbleu\b|\bf1\b|\bground truth\b",
+        "humana": r"evaluaci[oó]n (?:humana|manual)|revisi[oó]n (?:humana|manual)|human evaluation|user study|encuesta a (?:los )?desarrolladores|\b\d+ (?:evaluadores|desarrolladores|expertos)",
+    }
+    return {k for k,p in patterns.items() if re.search(p, evaluation, re.I)}
+
+
 def complement_reason(value, note):
     if value == "Excluido":
         return "EC7" if "EC7" in note else "Registro retirado" if "retirad" in note.casefold() else "Exclusión consignada"
@@ -163,6 +178,8 @@ def main(workbook):
     accepted = {key(row[3]): (line, row) for line, row in screening if row[16] == "Incluido"}
     extraction = {key(row[3]): (line, row) for line, row in cells(book.worksheets[2], 5, 3)}
     audit = {int(row["numero"]): row for row in load_csv("verificacion_primaria.csv")}
+    extraction_audit = {int(row["numero"]): row for row in load_csv("extraccion_primaria.csv")}
+    resolutions = {int(row["numero"]): row for row in load_csv("resoluciones_elegibilidad.csv")}
     reviewed_tasks = {int(row["numero"]): row for row in load_csv("revision_tareas.csv")}
     codes = {row["tecnica"]: set(map(int, row["estudios"].split())) for row in load_csv("codificacion_tecnicas.csv")}
     original_ids = defaultdict(list)
@@ -175,7 +192,11 @@ def main(workbook):
         n = int(float(s[1]))
         title = key(s[17])
         item = audit.get(n)
-        label = status(s[21], item)
+        original_label = status(s[21], item)
+        resolution = resolutions.get(n)
+        if resolution and original_label not in (MAIN[0], "Indicio de no elegibilidad"):
+            raise ValueError(f"Resolución incompatible con el estado original: {n}")
+        label = (HISTORICAL_REVIEW if original_label == MAIN[0] else "Excluido") if resolution else original_label
         if title in seen_titles:
             raise ValueError(f"Título duplicado en Hoja 4, fila {line}")
         seen_titles.add(title)
@@ -188,7 +209,7 @@ def main(workbook):
             raise ValueError(f"Auditoría con posible duplicado del cribado histórico, fila {line}")
         ix, e = extraction.get(title, (0, ()))
         sx, c = accepted.get(title, (0, ()))
-        if label == MAIN[0] and (not ix or not sx or e[2] != f"ART-{n:03d}"):
+        if original_label == MAIN[0] and (not ix or not sx or e[2] != f"ART-{n:03d}"):
             raise ValueError(f"Registro histórico sin unión de las tres hojas, fila {line}")
         name, task_assigned_by = (item["tarea"], "verificación primaria") if item else task(s[17], s[8])
         if n in reviewed_tasks and not item:
@@ -197,14 +218,18 @@ def main(workbook):
         assert name in TASKS
         technique = {k: int(k in item["tecnicas"].split(";")) if item else int(n in codes.get(k, set())) if e else 0 for k in FAMILIES}
         study = {
-            "id": f"ART-{n:03d}", "titulo": s[17], "autores": (item["autores_edicion"] or s[18]) if item else s[18],
+            "id": f"ART-{n:03d}", "titulo": (item.get("titulo_edicion") or s[17]) if item else s[17],
+            "titulo_matriz": s[17], "autores": (item["autores_edicion"] or s[18]) if item else s[18],
             "publicacion": e[6] if e else "",
             "anio_matriz": int(float(s[2])), "anio": int(item["anio_edicion"]) if item else int(float(s[2])),
             "tipo_matriz": s[4], "tipo_documento": item["tipo_edicion"] if item else s[4],
             "fuente": c[2] if c else s[3], "identificador_matriz": s[19],
             "identificador_edicion": item["id_edicion"] if item else s[19], "url_matriz": s[20],
             "tipo_evidencia": s[5], "estado_matriz": s[21], "estado_analisis": label,
-            "motivo": complement_reason(label, s[22]), "contexto": s[8], "tarea": name,
+            "motivo": resolution["criterio"] if resolution else complement_reason(label, s[22]),
+            "justificacion_analitica": resolution["decision"] if resolution else "",
+            "fuente_decision": resolution["url"] if resolution else "",
+            "contexto": s[8], "tarea": name,
             "regla_tarea": task_assigned_by, "fila_cribado": sx or "", "fila_extraccion": ix or "",
             "fila_sintesis": line, "acceso_registrado": (c[15] or "sin registrar") if c else "sin registrar",
             "localizador_primario": item["localizador"] if item else "",
@@ -215,34 +240,57 @@ def main(workbook):
         if label not in MAIN:
             continue
         model, dataset, method, evaluation = (e[35], e[18], f"{e[23]} {e[36]}", e[37]) if e else (s[11], s[14], s[13], s[14])
+        primary = extraction_audit.get(n, {})
+        if item:
+            method = f"{method} {item['evidencia']}"
+            evaluation = f"{evaluation} {item['evidencia']}"
+        model = primary.get("modelo") or model
         benchmarks = [k for k, p in BENCHMARKS.items() if re.search(p, f"{dataset} {evaluation}", re.I)]
-        if not benchmarks and re.search(r"\bswe[\s-]*bench\b", f"{dataset} {evaluation}", re.I):
+        if not any(k.startswith("SWE-bench") for k in benchmarks) and re.search(r"\bswe[\s-]*bench\b", f"{dataset} {evaluation}", re.I):
             benchmarks.append("SWE-bench sin variante")
         if item and n == 130:
             benchmarks.append("Home Assistant Core")
         if item and n == 129:
             benchmarks.append("Firefox y VS Code")
-        public = bool(benchmarks) or bool(re.search(r"benchmarks? (?:p[uú]blico|public)|(?:repositorios|proyectos) (?:p[uú]blicos|de c[oó]digo abierto)|open[- ]source (?:repos|projects)", evaluation, re.I))
+        if primary.get("benchmarks"):
+            benchmarks = primary["benchmarks"].split("|")
+        public = bool(re.search(r"benchmarks? (?:p[uú]blico|public)|(?:repositorios|proyectos) (?:p[uú]blicos|de c[oó]digo abierto)|open[- ]source (?:repos|projects)", f"{dataset} {evaluation}", re.I))
         industrial = bool(re.search(r"(?:repositorios?|proyectos?|casos?|c[oó]digo|datos|entornos?) (?:reales? )?(?:industrial(?:es)?|empresarial(?:es)?|privado|propietario)|\bwechat\b|\bubisoft\b", f"{dataset} {evaluation}", re.I))
-        evaluators = bool(re.search(r"evaluaci[oó]n humana|revisi[oó]n (?:humana|manual)|human evaluation|user study|\b\d+ (?:evaluadores|desarrolladores|expertos)", evaluation, re.I))
         resources = bool(re.search(r"latencia|tiempo de (?:respuesta|inferencia|ejecuci[oó]n)|costo|coste|tokens", f"{e[38]} {e[39]}" if e else s[12], re.I))
+        validation = validation_signals(evaluation)
+        if primary.get("validaciones"):
+            validation = set(primary["validaciones"].split("|"))
+            if not validation <= set(VALIDATION):
+                raise ValueError(f"Tipo de validación desconocido: {n}")
         source_types = [k for k, p in SOURCES.items() if re.search(p, method, re.I)]
         flags = rubric(model, dataset, method, evaluation, technique, benchmarks)
+        for criterion in RUBRIC:
+            if primary.get(criterion) and criterion != "modelo":
+                flags[criterion] = int(primary[criterion])
+        zero_states = {
+            f"estado_{k}": primary.get(f"estado_{k}") or
+            ("sin_dato_extraido" if flags[k] == 0 else "mencion_parcial" if flags[k] == 1 else "explicito")
+            for k in RUBRIC
+        }
         report.append({
             "id": study["id"], "modelo_registrado": model if present(model) else "",
             "benchmarks": "|".join(dict.fromkeys(benchmarks)),
             "fuentes_contexto_mencionadas": "|".join(source_types),
-            "entorno_publico": int(public), "entorno_industrial": int(industrial),
-            "evaluacion_humana": int(evaluators), "mencion_costo_tiempo_tokens": int(resources),
-            **flags, "suma_calidad": sum(flags.values()),
+            "entorno_publico": int(primary.get("publico") or public),
+            "entorno_industrial": int(primary.get("industrial") or industrial),
+            "evaluacion_humana": int("humana" in validation),
+            "mencion_costo_tiempo_tokens": int(primary.get("recursos") or resources),
+            **{f"validacion_{k}": int(k in validation) for k in VALIDATION},
+            **flags, **zero_states, "suma_calidad": sum(flags.values()),
             "respaldo_matriz": f"[2]!AJ{ix}:AN{ix} y X{ix}" if ix else f"[3]!L{line}:P{line}",
-            "respaldo_primario": item["localizador"] if item else "",
+            "respaldo_primario": primary.get("localizador") or (item["localizador"] if item else ""),
+            "url_respaldo_primario": primary.get("url") or (item["url_texto"] if item else ""),
         })
     if set(audit) != {int(s["id"].split("-")[1]) for s in studies if s["estado_analisis"] == MAIN[1]}:
         raise ValueError("La auditoría contiene identificadores que faltan en la matriz")
     if len({s["id"] for s in studies}) != len(studies):
         raise ValueError("Hay números de estudio duplicados")
-    lookup = {key(s["titulo"]): s["id"] for s in studies if s["estado_analisis"] == MAIN[0]}
+    lookup = {key(s["titulo_matriz"]): s["id"] for s in studies if s["estado_analisis"] in (MAIN[0], HISTORICAL_REVIEW)}
     if set(lookup) != set(accepted):
         raise ValueError("La Hoja 4 y el cribado histórico no contienen la misma lista incluida")
     decisions = []
@@ -277,7 +325,7 @@ def main(workbook):
         "cribado": dict(Counter(row["decision"] for row in decisions)),
         "duplicados_registrados": sum(row["motivo"] == "Duplicado" for row in decisions),
         "motivos_originales": dict(Counter(row["motivo"] for row in decisions if row["decision"] == "Excluido")),
-        "fuentes_ampliacion": dict(Counter(s["fuente"] for s in studies if s["estado_analisis"] != MAIN[0])),
+        "fuentes_ampliacion": dict(Counter(s["fuente"] for s in studies if s["estado_analisis"] not in (MAIN[0], HISTORICAL_REVIEW))),
         "prueba_lexica_titulo": lexical,
     }
     (DATA / "seleccion.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

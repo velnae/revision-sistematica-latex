@@ -1,14 +1,14 @@
 {
   "n_matriz": 294,
   "estados": {
-    "Incluido histórico": 126,
-    "Preseleccionado": 33,
-    "Verificado en esta actualización": 19,
+    "Incluido histórico": 122,
+    "Excluido tras revisión histórica": 4,
+    "Preseleccionado": 27,
+    "Verificado en fuente primaria": 25,
     "Pendiente": 112,
-    "Excluido": 2,
-    "Indicio de no elegibilidad": 2
+    "Excluido": 4
   },
-  "n_principal": 145,
+  "n_principal": 147,
   "n_cribado": 484,
   "cribado": {
     "Incluido": 126,
@@ -40,165 +40,247 @@
   },
   "prueba_lexica_titulo": {
     "historicos": {
-      "n": 126,
+      "n": 122,
       "tres_bloques": 6,
       "ampliada": 14
     },
     "verificados": {
-      "n": 19,
+      "n": 25,
       "tres_bloques": 0,
-      "ampliada": 7
+      "ampliada": 9
     }
   },
   "anios": {
-    "2026": 80,
-    "2025": 47,
-    "2024": 14,
-    "2023": 3,
+    "2026": 79,
+    "2025": 45,
+    "2024": 18,
+    "2023": 4,
     "2022": 1
   },
   "formatos": {
     "conferencePaper": 91,
-    "journalArticle": 51,
-    "preprint": 3
+    "journalArticle": 49,
+    "preprint": 7
   },
   "tareas": {
     "Reparación": 38,
     "Refactorización y migración": 24,
     "Localización de fallos": 14,
-    "Incidencias y requisitos": 12,
-    "Comprensión y documentación": 11,
+    "Autocompletado": 14,
+    "Incidencias y requisitos": 11,
     "Revisión y calidad": 11,
-    "Autocompletado": 10,
+    "Comprensión y documentación": 10,
     "Seguridad defensiva": 8,
     "Asistencia técnica": 6,
-    "Pruebas": 5,
-    "Otros / indeterminado": 4,
-    "Configuración y observabilidad": 2
+    "Pruebas": 6,
+    "Configuración y observabilidad": 2,
+    "Otros / indeterminado": 2,
+    "Implementación en repositorios": 1
   },
   "familias": {
     "lexica": 26,
-    "semantica": 65,
-    "estructural": 37,
-    "hibrida": 24,
+    "semantica": 66,
+    "estructural": 41,
+    "hibrida": 26,
     "sin_asignar": 43
   },
   "escenarios": {
-    "entorno_publico": 48,
-    "entorno_industrial": 8,
-    "evaluacion_humana": 9,
-    "mencion_costo_tiempo_tokens": 34
+    "entorno_publico": 19,
+    "entorno_industrial": 10,
+    "evaluacion_humana": 13,
+    "mencion_costo_tiempo_tokens": 36
   },
   "rubrica": {
     "Modelo": {
-      "0": 22,
+      "0": 21,
       "1": 64,
-      "2": 59
-    },
-    "Benchmark": {
-      "0": 17,
-      "1": 66,
       "2": 62
     },
+    "Benchmark": {
+      "0": 15,
+      "1": 63,
+      "2": 69
+    },
     "Recuperador": {
-      "0": 19,
-      "1": 95,
-      "2": 31
+      "0": 14,
+      "1": 89,
+      "2": 44
     },
     "Comparador": {
-      "0": 38,
-      "1": 59,
-      "2": 48
+      "0": 33,
+      "1": 54,
+      "2": 60
     },
     "Validación": {
-      "0": 4,
-      "1": 126,
-      "2": 15
+      "0": 2,
+      "1": 116,
+      "2": 29
     },
     "Artefactos": {
-      "0": 139,
-      "1": 3,
-      "2": 3
+      "0": 133,
+      "1": 5,
+      "2": 9
     }
   },
   "sensibilidad": {
     "Histórico": {
-      "n": 126,
+      "n": 122,
       "familias": {
-        "lexica": 22,
-        "semantica": 60,
+        "lexica": 21,
+        "semantica": 58,
         "estructural": 28,
-        "hibrida": 21
+        "hibrida": 20
       },
       "tareas": {
         "Reparación": 33,
         "Refactorización y migración": 23,
         "Localización de fallos": 12,
-        "Incidencias y requisitos": 11,
-        "Comprensión y documentación": 11,
+        "Incidencias y requisitos": 10,
+        "Comprensión y documentación": 10,
         "Revisión y calidad": 10,
         "Seguridad defensiva": 8,
         "Asistencia técnica": 6,
         "Pruebas": 4,
-        "Otros / indeterminado": 4,
         "Autocompletado": 2,
-        "Configuración y observabilidad": 2
+        "Configuración y observabilidad": 2,
+        "Otros / indeterminado": 2
       }
     },
     "Principal": {
-      "n": 145,
+      "n": 147,
       "familias": {
         "lexica": 26,
-        "semantica": 65,
-        "estructural": 37,
-        "hibrida": 24
+        "semantica": 66,
+        "estructural": 41,
+        "hibrida": 26
       },
       "tareas": {
         "Reparación": 38,
         "Refactorización y migración": 24,
         "Localización de fallos": 14,
-        "Incidencias y requisitos": 12,
-        "Comprensión y documentación": 11,
+        "Autocompletado": 14,
+        "Incidencias y requisitos": 11,
         "Revisión y calidad": 11,
-        "Autocompletado": 10,
+        "Comprensión y documentación": 10,
         "Seguridad defensiva": 8,
         "Asistencia técnica": 6,
-        "Pruebas": 5,
-        "Otros / indeterminado": 4,
-        "Configuración y observabilidad": 2
+        "Pruebas": 6,
+        "Configuración y observabilidad": 2,
+        "Otros / indeterminado": 2,
+        "Implementación en repositorios": 1
       }
     },
     "Reporte más explícito": {
-      "n": 79,
+      "n": 89,
       "familias": {
-        "lexica": 15,
-        "semantica": 44,
-        "estructural": 21,
-        "hibrida": 13
+        "lexica": 17,
+        "semantica": 47,
+        "estructural": 28,
+        "hibrida": 16
       },
       "tareas": {
-        "Reparación": 27,
+        "Reparación": 28,
         "Refactorización y migración": 15,
+        "Autocompletado": 11,
         "Localización de fallos": 9,
         "Incidencias y requisitos": 6,
-        "Pruebas": 4,
+        "Pruebas": 5,
         "Seguridad defensiva": 4,
         "Revisión y calidad": 4,
-        "Autocompletado": 3,
         "Asistencia técnica": 3,
         "Comprensión y documentación": 2,
         "Configuración y observabilidad": 1,
-        "Otros / indeterminado": 1
+        "Implementación en repositorios": 1
       }
     }
   },
   "benchmarks_figura": [
-    "SWE-\nLite",
+    "SWE-bench\nLite",
     "Defects4J",
-    "SWE-\nVerified",
-    "CrossCodeEval",
-    "SWE-\nsin variante",
+    "CrossCode\nEval",
+    "SWE-bench\nsin variante",
+    "SWE-bench\nVerified",
     "BugsInPy"
   ],
-  "contrastes": 6
+  "contrastes": 8,
+  "validacion_por_tarea": {
+    "Reparación": {
+      "Ejecución": 8,
+      "Referencia": 3,
+      "Humana": 3,
+      "Sin señal": 27
+    },
+    "Localización de fallos": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 14
+    },
+    "Autocompletado": {
+      "Ejecución": 1,
+      "Referencia": 7,
+      "Humana": 1,
+      "Sin señal": 6
+    },
+    "Refactorización y migración": {
+      "Ejecución": 5,
+      "Referencia": 1,
+      "Humana": 3,
+      "Sin señal": 16
+    },
+    "Pruebas": {
+      "Ejecución": 2,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 4
+    },
+    "Revisión y calidad": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 1,
+      "Sin señal": 10
+    },
+    "Comprensión y documentación": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 2,
+      "Sin señal": 8
+    },
+    "Incidencias y requisitos": {
+      "Ejecución": 0,
+      "Referencia": 1,
+      "Humana": 0,
+      "Sin señal": 10
+    },
+    "Seguridad defensiva": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 8
+    },
+    "Asistencia técnica": {
+      "Ejecución": 1,
+      "Referencia": 1,
+      "Humana": 3,
+      "Sin señal": 3
+    },
+    "Configuración y observabilidad": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 2
+    },
+    "Implementación en repositorios": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 1
+    },
+    "Otros / indeterminado": {
+      "Ejecución": 0,
+      "Referencia": 0,
+      "Humana": 0,
+      "Sin señal": 2
+    }
+  }
 }

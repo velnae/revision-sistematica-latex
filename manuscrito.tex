@@ -8,6 +8,7 @@
 \usepackage{xcolor,url,hyperref}
 \hypersetup{colorlinks=true,allcolors=blue!50!black,
   pdftitle={Revisión sistemática sobre la aplicación de grandes modelos de lenguaje y generación aumentada por recuperación en el mantenimiento y evolución de software},
+  pdfauthor={José Andrés Arredondo Olivera; Emerson Ñahuinlla Velasquez},
   pdfsubject={Ingeniería de software, mantenimiento, modelos de lenguaje y recuperación de contexto}}
 \input glyphtounicode
 \pdfgentounicode=1
@@ -25,326 +26,262 @@
 \newcommand{\repoBase}{https://github.com/velnae/revision-sistematica-latex/blob/main}
 \raggedbottom
 \setlength{\parskip}{2pt}
-\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 3pt minus 2pt}
 \setcounter{topnumber}{2}
 \setcounter{dbltopnumber}{2}
-\renewcommand{\topfraction}{0.87}
+\renewcommand{\topfraction}{0.88}
 \renewcommand{\dbltopfraction}{0.90}
 \renewcommand{\floatpagefraction}{0.66}
 \setlength{\emergencystretch}{2em}
 \input{datos/cifras.tex}
 \input{datos/tabla_sensibilidad.tex}
 \input{datos/tabla_contrastes.tex}
-\input{datos/fuentes_ampliacion.tex}
 
 \begin{document}
 \twocolumn[
 \begin{@twocolumnfalse}
 \begin{center}
 {\LARGE\bfseries Revisión sistemática sobre la aplicación de grandes modelos de lenguaje y generación aumentada por recuperación en el mantenimiento y evolución de software\par}
+\vspace{7pt}
+{\normalsize José Andrés Arredondo Olivera \quad Emerson Ñahuinlla Velasquez\par}
 \end{center}
 \begin{minipage}{\textwidth}\small
-\textbf{Resumen.} Esta revisión analiza qué contexto recuperan los sistemas basados en grandes modelos de lenguaje (LLM), para qué tareas de mantenimiento y evolución se emplea y cómo se evalúa su contribución. La matriz consolidada contiene \nMatriz{} registros. La síntesis principal reúne \nPrincipal{} estudios, correspondientes a \nHistorico{} inclusiones históricas y \nVerificado{} incorporaciones verificadas en fuentes primarias. Se cruzaron las tareas con las familias de recuperación y los escenarios de evaluación, y se aplicó una rúbrica descriptiva de documentación. Reparación fue la tarea más frecuente entre las asignadas (\nReparacion{} estudios). La recuperación semántica se documentó en \nSemantica{} estudios y la estructural en \nEstructural{}, con categorías que pueden superponerse. Se identificaron \nContrastes{} contrastes rastreables en sus estudios de origen y \nIndustria{} fichas con indicios explícitos de contexto industrial. Los resultados respaldan la recuperación para tareas específicas. La diversidad de conjuntos, comparadores y oráculos impide atribuir un efecto común a los recuperadores.
+\textbf{Resumen.} El mantenimiento de software exige recuperar información dispersa entre archivos, pruebas e incidencias. Se examinó qué contexto recuperan los grandes modelos de lenguaje (LLM), a qué tareas se aplica y cómo se evalúa. La revisión sintetizó \nPrincipal{} estudios de 2022 a 2026 mediante una clasificación de tareas, recuperadores y métodos de validación. La reparación fue la tarea más frecuente (\nReparacion{} estudios), seguida de la refactorización y migración (\nRefactor{}). Las señales semánticas se documentaron en \nSemantica{} estudios y las estructurales en \nEstructural{}. Se cotejaron \nContrastes{} comparaciones con sus estudios de origen. En reparación se observaron mejoras bajo configuraciones concretas. En autocompletado, recuperar código similar también redujo el desempeño en una de las condiciones evaluadas. Las diferencias de tareas, modelos y medidas limitan la comparación entre estudios y la evidencia industrial documentada fue escasa.
 
-\textbf{Palabras clave.} Ingeniería de software, mantenimiento de software, recuperación de contexto, generación aumentada por recuperación, modelos de lenguaje.
+\textbf{Palabras clave.} Mantenimiento de software, evolución de software, grandes modelos de lenguaje, generación aumentada por recuperación, revisión sistemática.
 
 \medskip
-\textbf{Abstract.} This systematic review examines how large language models use retrieved context for software maintenance and evolution, which tasks they support, and how their contribution is evaluated. The consolidated matrix contains \nMatriz{} records. The main synthesis comprises \nPrincipal{} studies, including \nHistorico{} historical inclusions and \nVerificado{} additions verified against primary sources. We cross-tabulated tasks, retrieval families and evaluation settings, and applied a descriptive reporting rubric. Repair was the most frequent assigned task (\nReparacion{} studies). Semantic retrieval was documented in \nSemantica{} studies and structural retrieval in \nEstructural{}, with overlapping categories. We traced \nContrastes{} comparisons to their primary studies and found \nIndustria{} records with explicit evidence of industrial settings. The evidence supports retrieval in specific settings. Differences in benchmarks, comparators and outcome validation prevent estimating a common effect for retrieval methods.
+\textbf{Abstract.} Software maintenance requires retrieving information scattered across files, tests, and issues. We examined what context large language models retrieve, which tasks it supports, and how its contribution is evaluated. The review synthesized \nPrincipal{} studies from 2022 to 2026 by classifying tasks, retrieval approaches, and validation methods. Repair was the most frequent task (\nReparacion{} studies), followed by refactoring and migration (\nRefactor{}). Semantic signals were documented in \nSemantica{} studies and structural signals in \nEstructural{}. We traced \nContrastes{} comparisons to their primary sources. Repair improved under specific configurations. In code completion, retrieving similar code also reduced performance under one tested condition. Differences in tasks, models, and measures limit cross-study comparisons, and documented evidence from industrial settings was scarce.
 
-\textbf{Index terms.} Software engineering, software maintenance, context retrieval, retrieval-augmented generation, language models.
-\end{minipage}\vspace{15pt}
+\textbf{Index terms.} Software maintenance, software evolution, large language models, retrieval-augmented generation, systematic review.
+\end{minipage}\vspace{13pt}
 \end{@twocolumnfalse}
 ]
 
 \section{Introducción}
-Corregir un defecto, migrar una dependencia o refactorizar un componente exige relacionar un cambio con el comportamiento del software existente. Una función aislada rara vez contiene por sí sola las pruebas, contratos y dependencias que determinan si un cambio funciona. SWE-bench ilustra esta dificultad en incidencias que requieren modificar repositorios reales y comprobar los cambios mediante pruebas \cite{jimenez2024}.
+\label{sec:intro}
+Corregir un defecto, migrar una dependencia o refactorizar un componente exige relacionar el cambio con el comportamiento del software existente. Una función aislada rara vez contiene todas las pruebas, contratos y dependencias que determinan si un cambio funciona. SWE-bench ilustra esta dificultad con incidencias de repositorios reales y pruebas que permiten comprobar los cambios \cite{jimenez2024}.
 
-La generación aumentada por recuperación (RAG) proporciona al modelo evidencia externa seleccionada para una consulta \cite{lewis2020}. En mantenimiento, la evidencia puede proceder del código, las pruebas, los historiales de incidencias o la documentación. Esta revisión considera recuperación explícita la selección de artefactos para alimentar el LLM, incluso si el artículo la denomina exploración o recuperación guiada por grafos. Una prueba ejecutada constituye validación. Su resultado solo forma parte de la recuperación cuando se vuelve a seleccionar como evidencia para la siguiente decisión.
+La generación aumentada por recuperación (RAG) proporciona al modelo generativo información seleccionada de una fuente externa a sus parámetros \cite{lewis2020}. En mantenimiento, ese contexto puede proceder del repositorio activo, de documentación técnica o de historiales de incidencias y cambios. El término \emph{recuperación explícita} incluye la selección de archivos o símbolos mediante búsqueda, navegación de grafos o herramientas de un agente. La ejecución de una prueba se clasificó como validación. Solo cuenta también como recuperación cuando su resultado se selecciona y reutiliza como contexto para la generación.
 
-El problema es atribuir el resultado al contexto recuperado. Una tasa alta en un benchmark puede depender del modelo, del número de intentos, de la calidad de los datos indexados y del criterio con que se acepta una salida. Para caracterizar esa evidencia, se plantean cuatro preguntas de investigación (PI):
+La comparación entre enfoques requiere separar el aporte de la recuperación de otras decisiones, como el modelo, el número de intentos y el criterio usado para aceptar una salida. La revisión plantea cuatro preguntas de investigación (PI):
 
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item ¿Qué tareas de mantenimiento y evolución abordan los estudios?
-\item ¿Qué estrategias y fuentes de contexto utilizan?
-\item ¿Qué limitaciones metodológicas y de reporte condicionan la interpretación?
-\item ¿Con qué datos, métricas y comparadores se evalúan los sistemas y qué resultados informan?
+\item ¿Qué estrategias de recuperación y fuentes de contexto utilizan?
+\item ¿Qué limitaciones de método y de reporte condicionan la interpretación?
+\item ¿Con qué datos, medidas y comparadores se evalúan los enfoques y qué resultados se observan?
 \end{enumerate}
 
 \section{Trabajos relacionados}
-Los estudios previos ubican al LLM en el ciclo de vida del software y describen arquitecturas, tareas y métricas \cite{hou2024}. Otras revisiones abordan reparación automática \cite{zubair2025,zhang2024review}, la interacción con desarrolladores \cite{zhang2025nist} o la relación entre recuperación y agentes al generar parches \cite{pratama2026}. La evaluación también merece análisis propio. Abdollahi et al. examinan la diversidad de benchmarks de inteligencia de código \cite{abdollahi2026}, y Tao et al. organizan enfoques de generación recuperativa a nivel de repositorio \cite{tao2025}. La Tabla~\ref{tab:relacionados} compara sus alcances. Aquí se relaciona la tarea concreta con la recuperación y con el escenario que sustenta los resultados, desde autocompletado hasta pruebas, revisión, triaje y reparación.
-
-\begin{table}[t]
-\centering\small
-\caption{Revisiones y estudios secundarios cercanos.}
-\label{tab:relacionados}
-\begin{tabularx}{\columnwidth}{@{}L{.30\columnwidth}Y@{}}
-\toprule
-Trabajo & Alcance \\
-\midrule
-Hou et al.~\cite{hou2024} & Uso de LLM en ingeniería de software.\\
-Zubair et al.~\cite{zubair2025} & Reparación, datos, métricas y dificultades.\\
-Q.~Zhang et al.~\cite{zhang2024review} & Modelos y estrategias en reparación automática.\\
-L.~Zhang et al.~\cite{zhang2025nist} & Colaboración humano--LLM para corregir defectos.\\
-Pratama~\cite{pratama2026} & Reparación, agentes, recuperación y costos.\\
-Abdollahi et al.~\cite{abdollahi2026} & Benchmarks de inteligencia de código.\\
-Tao et al.~\cite{tao2025} & Generación recuperativa a nivel de repositorio.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\label{sec:relacionados}
+Hou et al. revisan usos de LLM en el ciclo de vida del software \cite{hou2024}. Otras revisiones organizan diseños de reparación automática, incluyendo sus datos y medidas, o estudian la colaboración entre desarrolladores y modelos \cite{zubair2025,zhang2024review,zhang2025nist,pratama2026}. Abdollahi et al. caracterizan los conjuntos de evaluación de inteligencia de código y Tao et al. examinan generación recuperativa a escala de repositorio \cite{abdollahi2026,tao2025}. Esta revisión cruza el mecanismo de recuperación con la tarea y el modo de validación. Ese cruce permite distinguir, por ejemplo, cuándo un grafo contribuye a localizar un archivo y cuándo un sistema genera un parche que supera las pruebas.
 
 \section{Método}
-\subsection{Diseño, alcance y búsqueda}
-Se realizó una síntesis descriptiva y narrativa en ingeniería de software. El reporte se organizó con PRISMA 2020, PRISMA-S y SEGRESS \cite{page2021,rethlefsen2021,kitchenham2023}. Se definió como población el software existente y sus artefactos. La intervención combina LLM y recuperación explícita. Los comparadores incluyen modelos sin recuperación o técnicas alternativas en un mismo diseño, así como sistemas base informados por los autores. Los desenlaces abarcan resolución, calidad, recuperación y recursos.
+\label{sec:metodo}
+\subsection{Diseño y búsqueda}
+\label{met:busqueda}
+Se realizó una síntesis descriptiva y narrativa con guías de reporte PRISMA 2020, PRISMA-S y SEGRESS \cite{page2021,rethlefsen2021,kitchenham2023}. La población fue software existente y sus artefactos. La intervención combina LLM y recuperación explícita. Se admitieron comparaciones contra el mismo modelo sin recuperación, contra recuperadores alternativos o contra otros sistemas. Los desenlaces comprenden desempeño en la tarea, calidad del contexto y recursos de ejecución.
 
-El periodo de publicación previsto fue 2022--2026 y los idiomas, español e inglés. El cribado original registra \nRegistros{} entradas de IEEE Xplore, ACM Digital Library, arXiv y OpenAlex. Sus cadenas documentadas combinan términos de LLM, recuperación y mantenimiento o evolución. El documento del equipo indica un recorte de arXiv a los 200 registros más relevantes. El Apéndice~\ref{ap:busqueda} identifica dónde consultar las cadenas, las fuentes y los datos disponibles. Las \nAmpliacion{} fichas adicionales de la Hoja 4 tienen fuentes registradas, como detalla la Tabla~\ref{tab:fuentes}. Se utilizó la exportación de la matriz del 2 de diciembre de 2026. Esta es una fecha de corte de los datos, distinta de la fecha de ejecución de cada búsqueda.
+El alcance fue de 2022 a 2026, en español e inglés. El cribado original registra \nRegistros{} entradas procedentes de IEEE Xplore, ACM Digital Library, arXiv y OpenAlex. La estrategia conservada combina términos de modelos de lenguaje, recuperación y mantenimiento. El documento metodológico describe un recorte a los 200 resultados más relevantes en arXiv. La ampliación consta de \nAmpliacion{} candidatos de fuentes complementarias. Se tomó como fecha de corte de la matriz el 2 de diciembre de 2026. Las fechas de búsqueda por fuente y el historial de resultados de la ampliación tienen respaldo incompleto. El Apéndice~\ref{ap:busqueda} enlaza las expresiones y registros disponibles.
 
-\begin{table}[t]
-\centering\small
-\caption{Procedencia consignada de las \nAmpliacion{} fichas adicionales.}
-\label{tab:fuentes}
-\begin{tabularx}{\columnwidth}{@{}Yr@{}}
-\toprule
-Fuente consignada & Fichas \\
-\midrule
-\filasFuentes
-\midrule
-Total & \nAmpliacion{}\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\subsection{Elegibilidad y selección}
+\label{met:seleccion}
+Se incluyeron estudios primarios con un LLM o modelo fundacional de código, un procedimiento explícito para recuperar contexto, una tarea sobre software existente y evaluación empírica. Se aceptó el autocompletado cuando recuperaba artefactos de un proyecto existente para completar o modificar su código. Para las incorporaciones se comprobó el texto completo, el método y la evaluación. Se cotejaron títulos normalizados, DOI e identificadores de arXiv para detectar duplicidades. Se enlazó la edición publicada cuando pudo identificarse y se registró la versión consultada en la verificación.
 
-\subsection{Elegibilidad y conciliación}
-Se consideraron trabajos primarios que usan un LLM o modelo fundacional de código y recuperan de forma explícita un artefacto pertinente para una tarea sobre software existente. Se exigió una evaluación empírica y un texto completo consultable para incorporar estudios nuevos. Los criterios de la matriz se consignan en el Apéndice~\ref{ap:criterios}. Los estudios secundarios, duplicados y versiones retiradas se tratan según los motivos anotados y las reglas de elegibilidad. Se preferió la versión revisada cuando pudo identificarse, conservando el identificador registrado en la hoja.
-
-Para enlazar la selección histórica y las fichas extraídas se usó título normalizado e identificador de estudio. La ampliación se contrastó por título e identificador, incluidos DOI y arXiv. Para las \nVerificado{} verificaciones primarias se examinaron el método y la evaluación en textos abiertos. Los localizadores, los enlaces y la edición utilizada quedan en \href{\repoBase/datos/verificacion_primaria.csv}{la tabla de verificaciones}. En cuatro fichas históricas se había registrado evidencia distinta de un estudio primario evaluado. Sus decisiones previas se conservan en los conteos históricos y quedan visibles en el catálogo. La sensibilidad por reporte y comparador ayuda a delimitar su influencia.
-
-La Hoja 4 contiene \nMatriz{} fichas. Tras las \nVerificado{} verificaciones, quedaron \nPreseleccion{} preselecciones, \nPendiente{} pendientes, \nIndicio{} con indicios de exclusión y \nExcluidoNuevo{} excluidas en la ampliación. Las primeras dos categorías requieren dictamen definitivo. El cribado histórico conserva \nExcluidoHistorico{} exclusiones, entre ellas \nDuplicados{} registros con motivo de duplicidad. La matriz carece de un desglose histórico verificable de textos buscados, obtenidos o evaluados por etapa. Por ello, el flujo adaptado de la Figura~\ref{fig:flujo} presenta únicamente las decisiones observables. La Tabla~\ref{tab:amenazas} describe las consecuencias de esos vacíos.
+El cribado histórico registró \nBaseHistorica{} inclusiones y \nExcluidoHistorico{} exclusiones, entre estas últimas \nDuplicados{} duplicados. Se retuvieron \nHistorico{} inclusiones históricas tras retirar \nRevisionH{} fichas con evidencia secundaria o evaluación insuficiente. En la ampliación se verificaron \nVerificado{} inclusiones, se consignaron \nExcluidoNuevo{} exclusiones y quedaron \nPreseleccion{} preselecciones y \nPendiente{} candidatos sin dictamen al corte. La síntesis de \nPrincipal{} estudios corresponde a las decisiones disponibles a esa fecha. La Figura~\ref{fig:flujo} muestra las etapas documentadas. El Apéndice~\ref{ap:criterios} recoge los criterios y las exclusiones revisadas. Los archivos históricos carecen de conteos separados para la recuperación y la revisión del texto completo.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{flujo.pdf}
-\caption{Flujo documentado de selección y de ampliación. Las \nVerificado{} verificaciones se suman a las \nHistorico{} inclusiones históricas para una síntesis principal de \nPrincipal{} estudios.}
+\includegraphics[width=.96\textwidth]{flujo.pdf}
+\caption{Flujo de selección documentado. El historial del cribado y la identificación complementaria tienen trazabilidad diferente. La síntesis reúne \nHistorico{} estudios históricos retenidos y \nVerificado{} incorporaciones verificadas.}
 \label{fig:flujo}
 \end{figure*}
 
-\subsection{Extracción, tarea y calidad del reporte}
-La ficha de extracción histórica y la síntesis descriptiva se vincularon por identificador. Para la ampliación se conservaron la fila de procedencia, los metadatos y el dictamen en la Hoja 4. La \href{\repoBase/datos/evaluacion_reporte.csv}{tabla de extracción analítica} registra modelo, benchmarks, señales de entorno y los criterios de reporte con su localizador de ficha. Los \nVerificado{} estudios nuevos añaden secciones o tablas del texto original. Para las fichas históricas, los localizadores corresponden a la matriz y su codificación previa.
+\subsection{Extracción y clasificación}
+\label{met:extraccion}
+Se extrajeron año, tipo de documento, tarea principal, señal de recuperación, artefacto recuperado, modelo, datos de evaluación, comparador y forma de validación. La tarea se asignó por el objetivo y método comprobados cuando estaban disponibles. Para los registros históricos se emplearon categorías y descripciones de las fichas y, para los casos ambiguos revisados, el objetivo y método consignados. Los casos sin evidencia suficiente conservan la etiqueta indeterminada.
 
-La tarea predominante se asignó por evidencia primaria cuando se verificó, y en los demás casos por reglas de títulos y categorías de la ficha, con revisión del objetivo y método en los casos ambiguos documentados. La categoría indeterminada conserva los casos en que la información resulta demasiado amplia. Las familias léxica, semántica, estructural e híbrida admiten varias etiquetas por estudio. Se mantuvo la codificación histórica y se aplicaron sus reglas a las nuevas verificaciones. Los nombres de benchmark, evaluación humana, industria y costo o tiempo se identificaron mediante patrones explícitos en las fichas. Esas señales miden lo documentado en la extracción.
+Se codificaron tres señales que pueden coexistir: léxica, por tokens o palabras clave, semántica, por representaciones aprendidas, y estructural, por relaciones o dependencias del programa. La combinación de señales documentadas se registró como una característica separada. Los nombres de benchmarks se extrajeron como menciones para el panorama general. La condición de entorno público se codificó mediante evidencia específica de datos o repositorios abiertos. El modo de validación se registró como ejecución, comparación contra una referencia o evaluación humana. Una ficha puede registrar varios modos.
 
-La rúbrica de reporte valora seis criterios con 0, 1 o 2 puntos, que representan ausencia del dato, descripción parcial y descripción explícita. Los criterios cubren modelo, benchmark, recuperador, comparador, validación y artefactos. El procedimiento reproducible y las reglas constan en el Apéndice~\ref{ap:rubrica}. La rúbrica describe la información consignada en las fichas, con comprobación directa en las incorporaciones. El proceso no documenta una segunda extracción independiente ni una evaluación formal de riesgo de sesgo.
+Se aplicó una rúbrica descriptiva de seis criterios y hasta 12 puntos (Apéndice~\ref{ap:rubrica}). La extracción registra si un dato estuvo explícito, parcial o sin evidencia en los campos consultados. Conserva localizadores de las fichas y de los textos comprobados. Los registros disponibles carecen de una segunda extracción independiente y de una evaluación formal del riesgo de sesgo de los estudios.
 
-\subsection{Comparaciones y robustez}
-Los análisis técnicos se hicieron en \nPrincipal{} estudios. El panorama de selección caracteriza las \nMatriz{} filas y sus estados. Los cruces muestran cantidades y permiten etiquetas múltiples para recuperación, benchmarks y escenarios. Los \nContrastes{} casos se seleccionaron por contar con una fuente primaria localizable, una línea base y valores interpretables en el mismo escenario. Se conservan el resultado, la unidad y el localizador. La comparación de sistemas completos se interpreta como un contraste del sistema, incluso cuando comparte modelo con la línea base.
-
-Se hicieron dos comprobaciones exploratorias. La primera aplicó patrones léxicos de tres bloques a los títulos del propio corpus y los comparó con una variante ampliada. La segunda repitió el conteo técnico en un subconjunto con puntuación de reporte de al menos seis de doce y algún comparador documentado. Estos análisis prueban sensibilidad al vocabulario y al detalle de las fichas. El primero opera sobre títulos disponibles y no estima la cobertura real de las bases consultadas.
+\subsection{Síntesis y contrastes}
+\label{met:sintesis}
+Las frecuencias se calcularon sobre los \nPrincipal{} estudios. Los cruces de señales, benchmarks y modos de validación admiten respuestas múltiples. Los \nContrastes{} contrastes ilustrativos se eligieron por la existencia de una medida y línea base trazables a la fuente primaria. Se registraron la unidad, el escenario, las diferencias entre configuraciones y el localizador. Se distinguieron comparaciones que aíslan parcialmente el aporte del contexto y comparaciones de sistemas completos. Se repitió el conteo técnico con al menos 6 de 12 puntos y un comparador parcial o explícito para comprobar su sensibilidad al detalle de la extracción.
 
 \section{Resultados}
+\label{sec:resultados}
 \subsection{Panorama y tareas (PI1)}
-La Figura~\ref{fig:panorama} presenta la distribución temporal y la selección. La síntesis principal registra \nCongresos{} artículos de conferencia, \nRevistas{} de revista y \nPreprint{} en versión preprint, según la edición consignada o comprobada. La mayor concentración corresponde a \anioActual{}, con \nAnioActual{} estudios al corte de la matriz. Las diferencias de fecha, fuentes y filtros condicionan la interpretación de esa concentración.
+\label{res:tarea}
+Se identificaron \nCongresos{} artículos de conferencia, \nRevistas{} de revista y \nPreprint{} preprints según la edición utilizada. La Figura~\ref{fig:panorama} muestra el año y el modo de validación documentado por tarea. \anioActual{} concentra \nAnioActual{} estudios al corte. Los cambios de fuentes y del procedimiento de selección entre etapas limitan la interpretación de esa distribución como tendencia de publicación.
 
-Se asignaron \nReparacion{} fichas a reparación (\pp{\pReparacion}) y \nRefactor{} a refactorización y migración. Otras \nTareaND{} fichas conservaron la etiqueta indeterminada. Se asignaron \nAutocompletado{} a autocompletado, entre ellas trabajos con recuperación de definiciones, fragmentos y dependencias en repositorios existentes. La Figura~\ref{fig:tarea} relaciona todas las tareas con las familias de recuperación. Las categorías de tarea se refieren a la actividad documentada, como localización, revisión, triaje o reproducción mediante pruebas.
+La reparación fue la tarea más frecuente con \nReparacion{} estudios (\pp{\pReparacion}). Siguieron la refactorización y migración con \nRefactor{}, y el autocompletado con \nAutocompletado{}. La clasificación distingue la localización de fallos, que identifica dónde intervenir, de la reparación, que produce un cambio. La reproducción mediante una prueba constituye otra tarea porque su resultado es una nueva prueba y su criterio de aceptación difiere del criterio de un parche corregido \cite{locagent2025,liu2025,aegis2024,issue2test2026}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{panorama.pdf}
-\caption{Año y estado de selección. Los años de publicaciones verificadas se toman de la edición seleccionada. La Hoja 4 contiene \nMatriz{} fichas distribuidas en los seis estados del panel (b).}
+\caption{Año de publicación y validación documentada por tarea. Una referencia puede ser el código esperado o una etiqueta anotada. La ejecución comprende pruebas o compilación. Una ficha puede aportar a varias columnas. «Sin señal» representa ausencia de clasificación en la extracción.}
 \label{fig:panorama}
 \end{figure*}
 
 \subsection{Recuperación y artefactos (PI2)}
-Se registraron \nSemantica{} estudios con recuperación semántica, \nEstructural{} con estructural, \nLexica{} con léxica y \nHibrida{} con híbrida. En \nSinFamilia{} la familia quedó sin asignar. Estas categorías se superponen y se calculan sobre \nPrincipal{} estudios. Los grafos aportan relaciones entre entidades de código y se documentan en reparación y localización \cite{repograph2025,kgcompass2025,codexgraph2025,locagent2025,cosil2025}. En autocompletado, la recuperación textual o semántica recupera fragmentos de otros archivos \cite{repocoder2023,reacc2022,repoformer2024,rlcoder2025,codeagent2024}. El flujo de datos y la expansión de un grafo permiten elegir definiciones útiles para la misma tarea \cite{draco2024,repohyper2025,graphcoder2024}.
+\label{res:recup}
+La Figura~\ref{fig:recuperacion} cruza la tarea con las señales de recuperación. Se documentaron \nSemantica{} estudios con señal semántica, \nEstructural{} con estructural y \nLexica{} con léxica. Se registraron \nHibrida{} combinaciones. En \nSinFamilia{} estudios no pudo asignarse ninguna de las tres señales a partir de la información extraída.
 
-La elección de fuentes depende del objetivo. La reparación puede reutilizar pares defecto--corrección \cite{rapgen2023,liu2025,selrepair2025}, el triaje puede reunir documentación e incidencias históricas \cite{agr2026}, y la revisión puede recuperar comentarios sobre cambios previos \cite{icoz2026,olewicki2026}. En migración, las referencias recuperadas incluyen ejemplos de traducción y dependencias del repositorio \cite{triple2025}. El nombre de un LLM, la mención de un grafo o el uso de herramientas de agentes no constituye por sí solo evidencia suficiente para identificar cómo se seleccionó contexto.
+En reparación y localización se recuperan cambios previos o entidades vinculadas por relaciones de código \cite{rapgen2023,selrepair2025,codexgraph2025,repograph2025,kgcompass2025,cosil2025,locagent2025}. En autocompletado, se emplean fragmentos similares, definiciones entre archivos o relaciones de dependencia \cite{repocoder2023,reacc2022,repoformer2024,rlcoder2025,draco2024,repohyper2025,graphcoder2024,cocomic2024,rlpg2023,contextmodule2024}. En la implementación de cambios de repositorio, CodeAgent usa herramientas para recuperar artefactos del proyecto \cite{codeagent2024}. En revisión de código e incidencias también se aprovechan cambios previos, comentarios y documentación \cite{icoz2026,olewicki2026,agr2026}. Los enfoques de migración recuperan ejemplos de traducción y dependencias \cite{triple2025}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.88\textwidth]{recuperacion.pdf}
-\caption{Tarea concreta y familia de recuperación en \nPrincipal{} estudios. Cada celda cuenta fichas. Las familias pueden coexistir y el guion indica cero fichas.}
-\label{fig:tarea}
+\caption{Tarea y recuperación en \nPrincipal{} estudios. El panel (a) cuenta las señales identificadas. El panel (b) muestra combinaciones documentadas y fichas sin señal específica extraída. Los guiones representan cero.}
+\label{fig:recuperacion}
 \end{figure*}
 
-\subsection{Reporte y amenazas (PI3)}
-La Figura~\ref{fig:calidad} expone el detalle por criterio. Se identificó comparador explícito en \nComparadorExp{} fichas, parcial en \nComparadorPar{} y ausente en \nComparadorND{}. El benchmark fue explícito en \nBenchmarkExp{} fichas. La disponibilidad de artefactos se detectó de forma explícita en \nArtefactosExp{} fichas, con otras \nArtefactosPar{} descritas de forma parcial. Los estados son indicadores de la información disponible en la extracción. La interpretación de cada nivel depende de la regla de la rúbrica y del localizador de origen.
-
-La selección de contexto puede perder información cuando la búsqueda inicial omite la ubicación real del fallo. En ReDeFix, la calidad de la localización y la adecuación del ejemplo recuperado condicionaron el resultado \cite{zerin2025}. La evaluación de WeChat muestra que la utilidad de la similitud textual y semántica depende del contexto de consulta y del modelo \cite{yang2025}. RevMate observa una diferencia entre aceptación de comentarios y utilidad percibida en organizaciones \cite{olewicki2026}. El triaje asistido puede mejorar la redacción de una incidencia, mientras que la evaluación correspondiente mide calidad de especificación \cite{agr2026}. Una sugerencia útil y una reparación funcional requieren oráculos diferentes.
+\subsection{Detalle del reporte (PI3)}
+\label{res:reporte}
+La Figura~\ref{fig:reporte} muestra la distribución de la rúbrica. El comparador se identificó explícitamente en \nComparadorExp{} fichas y de manera parcial en \nComparadorPar{}. En \nComparadorND{} faltó evidencia extraída para codificarlo. El benchmark o conjunto se documentó de forma explícita en \nBenchmarkExp{} fichas. La disponibilidad de artefactos fue explícita en \nArtefactosExp{}. La falta de señal puede reflejar información omitida en la ficha. Las asignaciones de fuentes primarias comprobadas se registran en el suplemento.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.90\textwidth]{calidad.pdf}
-\caption{Nivel de documentación por criterio en la matriz analítica de \nPrincipal{} estudios. La ausencia en la ficha indica insuficiencia de información extraída.}
-\label{fig:calidad}
+\includegraphics[width=.91\textwidth]{calidad.pdf}
+\caption{Evidencia extraída por criterio de reporte. Cada barra distribuye \nPrincipal{} estudios entre tres niveles de documentación.}
+\label{fig:reporte}
 \end{figure*}
 
-\subsection{Benchmarks, escenarios y contrastes (PI4)}
-La Figura~\ref{fig:benchmarks} muestra los principales benchmarks nombrados y las condiciones de evaluación registradas por tarea. Hay \nPublico{} fichas con un benchmark identificado o una indicación explícita de proyectos públicos, \nIndustria{} con señales de entorno industrial, \nHumana{} con evaluación humana indicada y \nRecursos{} con mención de costo, tiempo o tokens. Estas señales pueden coexistir. Una mención de recursos indica información disponible en la ficha, sin unificar qué componente se midió ni cómo se calculó.
+\subsection{Escenarios y resultados (PI4)}
+\label{res:desenlaces}
+La Figura~\ref{fig:contextos} muestra las etiquetas de benchmark más frecuentes y los escenarios documentados por tarea. Se registró entorno público en \nPublico{} estudios, entorno industrial en \nIndustria{}, evaluación humana en \nHumana{} y medidas o menciones de recursos en \nRecursos{}. Estas cifras describen la evidencia extraída. SWE-bench y sus variantes se consignan por separado cuando la variante queda identificada.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{contextos.pdf}
-\caption{Benchmarks frecuentes y condiciones documentadas por tarea. El panel (a) muestra las seis etiquetas con mayor frecuencia. El panel (b) registra proyectos públicos, industria, evaluación humana y recursos. Cada celda cuenta fichas que contienen esa señal.}
-\label{fig:benchmarks}
+\caption{Benchmarks mencionados y condiciones documentadas por tarea. Las celdas cuentan estudios con esa señal en la extracción. Una mención puede aparecer en cualquiera de los roles que el artículo asigna al benchmark.}
+\label{fig:contextos}
 \end{figure*}
 
-La Tabla~\ref{tab:contrastes} identifica estudio, escenario, comparador, resultado y localizador. ReDeFix y RLCE permiten comparar configuraciones dentro de cada estudio. ReAPR compara recuperadores bajo el mismo CodeLlama y se expresa en número de errores corregidos. KGCompass e Issue2Test añaden dos tareas con oráculos diferentes. El primero resuelve incidencias en SWE-bench Lite. El segundo intenta generar pruebas que fallen antes de corregir la incidencia y pasen después en SWT-bench Lite. La Figura~\ref{fig:contrastes} muestra los contrastes expresados en porcentaje, conservando una fila por comparación. La magnitud de los cambios se interpreta bajo el escenario de cada fila.
+La Tabla~\ref{tab:contrastes} conserva las medidas originales. En ReDeFix y RLCE se observaron mejoras después de incorporar cambios en el contexto \cite{zerin2025,chen2024}. ReAPR informa 59 errores corregidos con BM25 y 68 con DPR bajo el mismo CodeLlama \cite{liu2025}. Con GPT-4, añadir RepoGraph a AutoCodeRover elevó de 57 a 64 las incidencias resueltas en SWE-bench Lite. El costo medio por incidencia pasó de 0,45 a 0,58 dólares \cite{repograph2025}. LingmaAgent, KGCompass e Issue2Test se comparan como sistemas completos. Issue2Test mide si una prueba falla antes de la corrección y pasa después. LingmaAgent y KGCompass cuentan incidencias resueltas \cite{ma2025,kgcompass2025,issue2test2026}.
+
+En el estudio preliminar de AllianceCoder, el agregado de código similar redujo \emph{Pass@3} de 25,22 a 23,04\,\% en CoderEval bajo la condición del experimento. Las API pertinentes y el contexto del mismo archivo fueron más útiles en ese escenario \cite{alliancecoder2025}. En CrossCodeEval, STALL+ observó que añadir información estática de dependencias al prompt superó la recuperación de código similar en la mayoría de los modelos evaluados. La combinación de ambos aportes también mejoró algunos resultados \cite{stall2024}.
 
 \begin{table*}[t]
 \centering\small
-\caption{Contrastes rastreables en los estudios primarios.}
+\caption{Contrastes ilustrativos cotejados en los estudios primarios. Los valores corresponden a la medida y el escenario de cada fila.}
 \label{tab:contrastes}
-\begin{tabularx}{\textwidth}{@{}L{.163\textwidth}L{.197\textwidth}L{.219\textwidth}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{.163\textwidth}L{.190\textwidth}L{.218\textwidth}Y@{}}
 \toprule
-Caso e identificador & Entorno y medida & Comparación & Condición y localizador \\
+Caso & Entorno y medida & Comparación & Condición y localizador \\
 \midrule
 \filasContrastes
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.90\textwidth]{contrastes.pdf}
-\caption{Resultados porcentuales frente al comparador dentro de cada estudio. Las filas usan métricas distintas. ReAPR se conserva en la Tabla~\ref{tab:contrastes} porque su medida es un conteo.}
-\label{fig:contrastes}
-\end{figure*}
-
 \section{Discusión}
-\subsection{Qué permiten concluir los datos}
-La recuperación resulta más informativa cuando se conoce la tarea y se identifica qué evidencia se agregó al modelo. La similitud semántica recupera ejemplos aun con vocabulario diferente. La búsqueda estructural hace accesibles relaciones como llamadas y dependencias, útiles para localizar dónde modificar un programa. Tanto ReAPR como los experimentos de WeChat muestran que el valor de la recuperación depende de los buenos ejemplos disponibles y de la formulación de la consulta \cite{liu2025,yang2025}. StackRAG y RAMC ilustran tareas distintas, donde la pertinencia de la respuesta y la corrección semántica de un modelo requieren esquemas de validación diferentes \cite{abrahamyan2024,tinnes2025}.
+\label{sec:discusion}
+\subsection{Contexto útil y condiciones de evaluación}
+\label{disc:lectura}
+Los resultados sugieren dos usos recurrentes de la recuperación. El primero localiza entidades del repositorio para delimitar un cambio, como los grafos de RepoGraph y las dependencias recuperadas por CoCoMIC \cite{repograph2025,cocomic2024}. El segundo aporta precedentes para resolver o explicar una tarea, como los pares de ejemplo de ReAPR y los comentarios previos recuperados en revisión de código \cite{liu2025,icoz2026}. La frecuencia de una señal depende de la composición del corpus y de cuánto detalle técnico ofrece cada ficha.
 
-La brecha práctica reside en un diseño que permita separar el contexto del resto del sistema. Para contrastar recuperadores, conviene mantener constantes el modelo, el conjunto, su versión, el presupuesto y el oráculo. Vincular un cambio con sus pruebas, el costo y una valoración independiente ayuda a distinguir utilidad, eficiencia y corrección. En proyectos propietarios, la revisión humana y la definición de criterios de acceso son especialmente relevantes para trasladar una evaluación a un flujo de trabajo.
+La utilidad del contexto depende de si aporta información pertinente para el oráculo, es decir, para la regla que acepta la salida. En Repoformer, utilizar recuperación selectiva mejoró la velocidad de inferencia en el escenario de servicio estudiado y conservó el rendimiento del autocompletado \cite{repoformer2024}. En WeChat, el análisis combina una evaluación de autocompletado con una encuesta a desarrolladores \cite{yang2025}. RAMC incorpora datos simulados, públicos e industriales para evaluar la evolución de modelos \cite{tinnes2025}. StackRAG aborda respuestas de soporte técnico, con una medida distinta de la ejecución de un parche \cite{abrahamyan2024}. Estos diseños cubren formas diferentes de utilidad y requieren comparar resultados dentro de condiciones equivalentes.
 
-\subsection{Cobertura y sensibilidad}
-La prueba de títulos reconoció \nTituloHist{} de los \nHistorico{} estudios históricos con los bloques estrictos y \nTituloHistVar{} con la variante ampliada. Entre las \nVerificado{} verificaciones, las coincidencias fueron \nTituloNuevo{} y \nTituloNuevoVar{}, respectivamente. Varios títulos priorizan el nombre de una tarea, un grafo o un método, de modo que pueden omitir «LLM», «RAG» o «mantenimiento». Los resultados son un diagnóstico de vocabulario en títulos y orientan consultar también resúmenes e índices.
+Para estimar la contribución de un recuperador se necesitan comparaciones con el mismo modelo generativo, artefactos accesibles, versión del benchmark, número de intentos y regla de aceptación. En evaluaciones de despliegue también conviene informar la latencia, el costo o los tokens, además de los resultados técnicos. Las comparaciones entre sistemas completos aportan evidencia sobre la configuración empleada y dejan abierta la contribución individual de sus componentes.
 
-Con la regla exploratoria de reporte se obtuvieron \nSensibilidad{} fichas. La recuperación semántica siguió al frente y la estructural fue la segunda entre las familias documentadas. La proporción semántica varió entre grupos. La Tabla~\ref{tab:sens} y la Figura~\ref{fig:sens} muestran la comparación con el corpus histórico y principal. Este resultado sustenta la estabilidad del orden descriptivo bajo la regla examinada. Las frecuencias siguen condicionadas por el detalle de las fichas.
+\subsection{Sensibilidad y amenazas}
+\label{disc:sens}
+La Tabla~\ref{tab:sens} compara los estudios históricos retenidos, la síntesis completa y los \nSensibilidad{} estudios que alcanzaron seis puntos y registraron un comparador al menos parcial. El umbral representa la mitad de la escala y exige una señal útil para interpretar la comparación. Las familias semántica y estructural conservaron su orden descriptivo. La comprobación se limita a la sensibilidad al detalle extraído. La Tabla~\ref{tab:amenazas} resume los factores que restringen la interpretación.
 
 \begin{table}[t]
 \centering\small
-\caption{Sensibilidad de los conteos técnicos. L: léxica. S: semántica. E: estructural. H: híbrida.}
+\caption{Sensibilidad del conteo. L: léxica. S: semántica. E: estructural. C: combinada.}
 \label{tab:sens}
 \begin{tabularx}{\columnwidth}{@{}Yrrrrr@{}}
 \toprule
-Grupo & \(n\) & L & S & E & H\\
+Grupo & \(n\) & L & S & E & C\\
 \midrule
 \filasSensibilidad
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.90\textwidth]{sensibilidad.pdf}
-\caption{Sensibilidad de las familias de recuperación al corpus histórico, a las nuevas verificaciones y al nivel de reporte. El porcentaje usa el tamaño del grupo como denominador.}
-\label{fig:sens}
-\end{figure*}
-
-\subsection{Amenazas a la validez}
-La cobertura combina una búsqueda inicial con un listado complementario de procedencia incompleta. Los registros de la ampliación proceden mayoritariamente de arXiv. Los estudios verificados se seleccionaron de una preselección por disponibilidad para esta ronda y son un subconjunto dirigido. Agregar esos estudios mejora el panorama técnico, pero puede cambiar las proporciones por tarea. Los 126 históricos conservan sus decisiones previas y tienen información desigual sobre acceso a texto completo. Las medidas de registro, las transferencias entre versiones y la clasificación por reglas también limitan las conclusiones (Tabla~\ref{tab:amenazas}).
-
-\begin{table*}[t]
-\centering\small
-\caption{Amenazas a la validez y acciones de mitigación.}
+\medskip
+\noindent\begin{minipage}{\columnwidth}
+\small
+\captionsetup{hypcap=false}
+\captionof{table}{Amenazas a la validez y medidas aplicadas.}
 \label{tab:amenazas}
-\begin{tabularx}{\textwidth}{@{}L{.19\textwidth}Y Y@{}}
+\begin{tabularx}{\columnwidth}{@{}L{.22\columnwidth}Y@{}}
 \toprule
-Amenaza & Impacto en esta revisión & Mitigación aplicada o pendiente \\
+Amenaza & Consecuencia y medida aplicada \\
 \midrule
-Búsqueda y selección & Fechas y fases históricas incompletas. Los estados de los registros adicionales son heterogéneos. & Se separan etapas y estados, se publican sus conteos y se documentan las \nVerificado{} comprobaciones nuevas.\\
-Clasificación y extracción & El título puede usar vocabulario amplio. Parte de la extracción histórica carece de localizador del texto. & Se mantiene una categoría indeterminada, se identifican filas de origen y se enlazan los pasajes verificados.\\
-Comparabilidad & Tareas, oráculos, variantes, intentos y modelos pueden cambiar a la vez. & Se coteja cada fila de contraste con su fuente y se declara unidad y configuración.\\
-Calidad del reporte & La presencia del dato en una ficha difiere de calidad experimental y riesgo de sesgo. & Se publica la rúbrica, el dato que la respalda y una sensibilidad por detalle del reporte.\\
-Validez externa & Los benchmarks públicos predominan entre los escenarios identificados. & Se informa cobertura industrial y se limita cada inferencia a su entorno.\\
+Cobertura y selección & Faltan fechas y etapas históricas. Entre los candidatos complementarios predomina arXiv. Se documentan los conteos observables y los estados al corte.\\
+Extracción & Las fichas tienen detalle desigual y falta información sobre concordancia. Se conserva el localizador y la categoría indeterminada.\\
+Comparación & Los modelos, oráculos e intentos pueden cambiar a la vez. Se coteja la unidad, el comparador y la condición de cada contraste.\\
+Validez externa y sesgo & La evidencia industrial documentada es limitada y no hay evaluación formal de sesgo. Se precisan los escenarios y se mide el detalle de reporte.\\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{minipage}
+\medskip
 
 \section{Conclusiones}
-La matriz reúne \nMatriz{} registros, con \nPrincipal{} estudios en la síntesis principal. La reparación domina entre las tareas identificadas. Los mecanismos semánticos y estructurales concentran las mayores frecuencias en las fichas analizables. Las comparaciones verificadas apoyan mejoras bajo configuraciones concretas, especialmente en reparación y reproducción de fallos. La contribución atribuible a la recuperación depende del comparador, de la versión del benchmark y de cómo se valida y financia la ejecución. La Tabla~\ref{tab:pi} sintetiza el alcance de las respuestas.
+\label{sec:conclusiones}
+La evidencia sintetizada en \nPrincipal{} estudios se concentra en reparación y refactorización o migración. Las señales semánticas y estructurales fueron las más documentadas. Las primeras apoyan la búsqueda de precedentes y las segundas permiten navegar las relaciones del repositorio. La cobertura irregular de comparadores, artefactos y entornos industriales limita las inferencias sobre reproducibilidad y adopción. Los contrastes trazables incluyen mejoras en algunas configuraciones de reparación, resultados condicionados por el tipo de contexto en autocompletado y evaluaciones entre sistemas completos. La conclusión práctica depende de la tarea, de la información recuperada y del criterio que valida el cambio.
 
-\begin{table}[t]
-\centering\small
-\caption{Respuestas a las preguntas de investigación.}
-\label{tab:pi}
-\begin{tabularx}{\columnwidth}{@{}L{.18\columnwidth}Y@{}}
-\toprule PI & Respuesta respaldada por los datos \\
-\midrule
-PI1 & Reparación (\nReparacion{}) y refactorización o migración (\nRefactor{}) son las tareas concretas con más fichas.\\
-PI2 & Las familias semántica (\nSemantica{}) y estructural (\nEstructural{}) son las más documentadas. Las etiquetas admiten superposición.\\
-PI3 & El detalle del comparador, del benchmark y de la disponibilidad de artefactos varía entre fichas. Los datos de entorno industrial se identificaron en \nIndustria{} estudios.\\
-PI4 & Los \nContrastes{} casos conservan su propia métrica, escenario y línea base. Las evaluaciones de reparación, revisión y pruebas requieren oráculos diferentes.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\headline{Disponibilidad de datos.} El \href{https://github.com/velnae/revision-sistematica-latex}{repositorio del manuscrito} contiene el catálogo completo de \nMatriz{} registros, las decisiones de elegibilidad, las fichas de extracción, las fuentes de las comparaciones y los scripts de regeneración. Los datos de origen están en la \href{https://docs.google.com/spreadsheets/d/1MujWTOGYJGM0f0hAQaUJsE9zlCNbYcQ5dofeS-j2wYk/edit?gid=1413371975\#gid=1413371975}{matriz de selección y síntesis}.
 
-\headline{Disponibilidad de datos.} El \href{https://github.com/velnae/revision-sistematica-latex}{repositorio del manuscrito} ofrece el catálogo de \nMatriz{} fichas, las decisiones históricas, la verificación primaria, los contrastes y scripts de generación. La fuente es la \href{https://docs.google.com/spreadsheets/d/1MujWTOGYJGM0f0hAQaUJsE9zlCNbYcQ5dofeS-j2wYk/edit?gid=1413371975\#gid=1413371975}{matriz de trabajo}.
-
-\clearpage
 \appendix
 \renewcommand{\thesection}{\Alph{section}}
 
-\section{Criterios de selección}
+\section{Criterios y exclusiones revisadas}
 \label{ap:criterios}
-\headline{Inclusión.} IC1, publicación de 2022 a 2026. IC2, LLM o modelo fundacional de código como componente central. IC3, recuperación explícita. IC4, actividad sobre software existente. IC5, tarea de mantenimiento concreta. IC6, contexto de un artefacto de ingeniería. IC7, técnica de recuperación documentada. IC8, contribución técnica o empírica. IC9, evaluación empírica. IC10, métricas. IC11, identificación de modelo y recuperador. IC12, detalle metodológico. IC13, inglés o español. IC14, publicación o preprint indexable. IC15, texto completo disponible.
+\headline{Inclusión.} IC1, publicación de 2022 a 2026. IC2, LLM o modelo fundacional de código como componente central. IC3, recuperación explícita. IC4, actividad sobre software existente. IC5, tarea de mantenimiento concreta. IC6, contexto de un artefacto de ingeniería. IC7, técnica de recuperación documentada. IC8, contribución técnica o empírica. IC9, evaluación empírica. IC10, métricas. IC11, identificación de modelo y recuperador. IC12, detalle metodológico. IC13, texto en inglés o español. IC14, publicación o preprint indexable. IC15, texto completo disponible.
 
-\headline{Exclusión.} EC1, duplicados o preprint con una versión posterior elegible. EC2, ausencia de LLM o de recuperación explícita. EC3, generación desde cero sin vinculación con mantenimiento. EC4, recuperación ajena al software. EC5, optimización puramente de infraestructura. EC6, formato insuficiente para evaluar. EC7, estudios secundarios o información metodológica y experimental insuficiente. Las verificaciones nuevas se enlazan por ID con la decisión y el texto consultado.
+\headline{Exclusión.} EC1, duplicados o versión sustituida. EC2, ausencia de LLM o recuperación explícita. EC3, generación desde cero sin relación con el mantenimiento. EC4, recuperación ajena al software. EC5, optimización solo de infraestructura. EC6, documentación insuficiente para acreditar la elegibilidad. EC7, evidencia secundaria o sin resultados primarios evaluables.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\input{datos/exclusiones_detalladas.tex}
+\end{itemize}
 
 \section{Búsqueda y decisiones de cribado}
 \label{ap:busqueda}
-El \href{\repoBase/datos/cadenas_busqueda.txt}{suplemento de cadenas documentadas} contiene las expresiones por fuente para la búsqueda histórica. El \href{\repoBase/datos/decisiones.csv}{registro de cribado} conserva la fuente, decisión y motivo por fila de los \nRegistros{} registros históricos. El \href{\repoBase/datos/seleccion.json}{resumen de selección} contiene los conteos por fase observable y los resultados de la prueba léxica. Las fechas por fuente, los filtros efectivamente ejecutados y las etapas de acceso a informes se indican como vacíos de reporte. Los patrones de la prueba de títulos están en el script de preparación.
+El \href{\repoBase/datos/cadenas_busqueda.txt}{archivo de búsqueda} conserva las expresiones por fuente. El \href{\repoBase/datos/decisiones.csv}{registro original} identifica la fuente y el motivo de decisión de \nRegistros{} entradas. El \href{\repoBase/datos/seleccion.json}{resumen de selección} distingue las decisiones históricas, las fichas complementarias y las exclusiones revisadas. El suplemento incluye una comprobación léxica retrospectiva sobre títulos. La comprobación se aplica a una lista conocida y su alcance se limita al vocabulario consignado.
 
-\section{Extracción y reglas de calidad}
+\section{Rúbrica de reporte y extracción}
 \label{ap:rubrica}
-Los valores 0, 1 y 2 corresponden a ausencia, mención parcial y evidencia explícita identificable en los campos consultados. Para el modelo, el nivel 2 requiere nombre con versión o variante. Para benchmark, requiere nombre o tamaño y unidad de muestra. Para recuperador, requiere familia asignada y señal de la fuente. Para comparador, requiere base o ablación identificable. En validación, el nivel 2 requiere método explícito de verificación por pruebas, compilación o revisión humana. En artefactos, exige una declaración explícita de disponibilidad o un enlace de código en la ficha. El \href{\repoBase/README.md}{diccionario de datos} indica cómo interpretar las señales, y la \href{\repoBase/datos/evaluacion_reporte.csv}{tabla de criterios por estudio} conserva los niveles y localizadores.
+El \href{\repoBase/datos/evaluacion_reporte.csv}{archivo por estudio} conserva puntuaciones y localizadores. La \href{\repoBase/datos/extraccion_primaria.csv}{extracción específica de fuentes primarias} documenta los campos rectificados. La escala puntúa con 0 la falta de evidencia extraída, con 1 la mención parcial y con 2 el dato explícito. Los estados por criterio permiten registrar adicionalmente «no reportado» y «no aplica» cuando el texto y el diseño lo acreditan.
 
-\section{Lista PRISMA 2020 por ítem}
+El nivel explícito corresponde a una versión o variante identificada para el modelo, un conjunto nombrado o con muestra descrita, una señal y artefacto descritos en la recuperación, una línea base o ablación identificable, un procedimiento explícito de validación y una declaración de disponibilidad de artefactos. El estado «sin dato extraído» conserva la incertidumbre de las fichas con información parcial. El puntaje se utiliza como resumen de documentación.
+
+\section{Reporte según PRISMA 2020}
 \label{ap:prisma}
 {\small
-\begin{description}\setlength{\itemsep}{2pt}
-\item[1.] Título. La revisión se identifica en el título.
-\item[2.] Resumen. Incluye objetivo, métodos, corpus, hallazgos y limitación de comparabilidad.
-\item[3.] Justificación. Introducción y trabajos relacionados.
-\item[4.] Objetivos. PI1--PI4 en la introducción.
-\item[5.] Elegibilidad. Método y Apéndice A, con salvedades de decisiones históricas.
-\item[6.] Fuentes. Método y Apéndice B. Fechas por fuente incompletas.
-\item[7.] Estrategia. Cadenas documentadas en suplemento. Filtros ejecutados y fechas incompletos.
-\item[8.] Selección. Conciliación de decisiones y verificación nueva. Revisión independiente sin respaldo.
-\item[9.] Extracción. Método, Apéndice C y tablas suplementarias. Concordancia no disponible.
-\item[10.] Variables. Tareas, mecanismos, entorno, comparadores, métricas y rúbrica descritos.
-\item[11.] Riesgo de sesgo. Sin evaluación formal. La rúbrica mide detalle de reporte.
-\item[12.] Medidas. Frecuencias, porcentajes y resultados originales por contraste.
-\item[13.] Síntesis. Procedimiento, clasificación, cruces y comprobaciones en el método.
-\item[14.] Sesgo de reporte. Limitación descrita. Evaluación formal ausente.
-\item[15.] Certeza. Sin evaluación formal.
-\item[16.] Selección. Figura~\ref{fig:flujo} y decisiones suplementarias. Etapas históricas intermedias incompletas.
-\item[17.] Características. Figuras, tablas y catálogo en Apéndice F.
-\item[18.] Sesgo en estudios. Sin evaluación formal por estudio.
-\item[19.] Resultados individuales. Tabla~\ref{tab:contrastes} y archivo con localizadores.
-\item[20.] Síntesis. Resultados por PI, figuras y sensibilidad.
-\item[21.] Sesgos de reporte. Sin estimación sistemática.
-\item[22.] Certeza. Sin estimación de certeza por desenlace.
-\item[23.] Discusión. Interpretación, comparabilidad y amenazas en sección V.
-\item[24.] Registro y protocolo. Documento metodológico del equipo. Registro externo y enmiendas históricas sin constancia.
-\item[25.] Apoyo. Financiamiento y rol sin información confirmada.
-\item[26.] Conflictos. Declaraciones de autoría y de intereses por confirmar.
-\item[27.] Disponibilidad. Datos analíticos y código enlazados desde el manuscrito.
+\begin{description}\setlength{\itemsep}{1pt}
+\item[1--4.] Título, resumen, justificación y objetivos. Primera página y §§\ref{sec:intro}--\ref{sec:relacionados}.
+\item[5.] Elegibilidad. §\ref{sec:metodo}.\ref{met:seleccion} y Apéndice~\ref{ap:criterios}.
+\item[6--7.] Fuentes y búsqueda. Parcial. §\ref{sec:metodo}.\ref{met:busqueda} y Apéndice~\ref{ap:busqueda}. Faltan las fechas por fuente y parte de los filtros y resultados ejecutados.
+\item[8--9.] Selección y extracción. Parcial. §§\ref{sec:metodo}.\ref{met:seleccion}--\ref{met:extraccion}. No consta verificación independiente.
+\item[10--12.] Datos y medidas. §§\ref{sec:metodo}.\ref{met:extraccion}--\ref{met:sintesis} y Apéndice~\ref{ap:rubrica}. El ítem 11, evaluación formal del riesgo de sesgo, no se realizó según los registros disponibles.
+\item[13a--f.] Agrupaciones, preparación, presentación, síntesis y sensibilidad. §\ref{sec:metodo}.\ref{met:sintesis}, §\ref{sec:resultados} y Tabla~\ref{tab:sens}. Se describe heterogeneidad sin estimar un efecto combinado.
+\item[14--15.] Sesgo de reporte y certeza. Sin evaluación formal, por lo que se declaran como limitaciones.
+\item[16a.] Flujo de selección. Parcial. Figura~\ref{fig:flujo}. Faltan etapas históricas de recuperación y evaluación de informes.
+\item[16b.] Exclusiones cercanas. Parcial. Apéndice~\ref{ap:criterios} y registro de decisiones históricas. Se detallan los casos revisados con localizador.
+\item[17.] Características. §\ref{sec:resultados} y Apéndice~\ref{ap:catalogo}.
+\item[18--19.] Riesgo individual y resultados. El riesgo de sesgo no se evaluó formalmente. Los resultados individuales cotejados están en la Tabla~\ref{tab:contrastes} y en el suplemento.
+\item[20.] Síntesis. §\ref{sec:resultados} y Tabla~\ref{tab:sens}. La síntesis es descriptiva y por pregunta.
+\item[21--22.] Sesgo de publicación y certeza. Sin estimación formal.
+\item[23.] Discusión, límites e implicancias. §§\ref{sec:discusion}--\ref{sec:conclusiones}.
+\item[24a--c.] Registro, protocolo y enmiendas. Se dispone de criterios y cadenas documentadas por el equipo. El registro externo y el historial de enmiendas carecen de respaldo en los materiales de la revisión.
+\item[25--26.] Apoyo financiero e intereses. La documentación consultada no aporta declaraciones verificables.
+\item[27.] Disponibilidad. Sección~\ref{sec:conclusiones} y repositorio.
 \end{description}
 }
 
-\section{Glosario}
-\headline{Artefacto recuperado.} Código, documentación u otro registro seleccionado para alimentar la tarea.
-\headline{Benchmark.} Conjunto de casos y protocolo de evaluación.
-\headline{Oráculo.} Regla o procedimiento que acepta una salida, como las pruebas o la revisión humana.
-\headline{Recuperación híbrida.} Combinación explícita de señales de selección distintas.
-\headline{Fail-to-pass.} Prueba que falla antes de corregir una incidencia y pasa después.
-\headline{Presupuesto.} Límite de tokens, tiempo, llamadas o intentos asignados a cada sistema.
-
-\section{Catálogo de estudios de la síntesis principal}
+\section{Catálogo de estudios sintetizados}
 \label{ap:catalogo}
-Los identificadores enlazan con los informes. Los \nMatriz{} registros, incluidos los no incorporados a la síntesis, se conservan con su estado en el \href{\repoBase/datos/estudios.csv}{catálogo completo en CSV}.
+Los identificadores enlazan con la edición registrada o con el texto consultado. Los estados de las \nMatriz{} fichas se conservan en el \href{\repoBase/datos/estudios.csv}{catálogo analítico completo}.
 {\footnotesize
-\begin{enumerate}\setlength{\itemsep}{1pt}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 \input{datos/catalogo.tex}
 \end{enumerate}
 }

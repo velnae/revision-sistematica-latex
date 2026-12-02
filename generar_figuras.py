@@ -12,7 +12,7 @@ from matplotlib.patches import FancyBboxPatch
 import numpy as np
 import pandas as pd
 
-from preparar_datos import MAIN, RUBRIC, TASKS
+from preparar_datos import HISTORICAL_REVIEW, MAIN, RUBRIC, TASKS
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "datos"
@@ -24,10 +24,10 @@ GOLD = "#a57539"
 PALE = "#ecf4f3"
 LINE = "#e1e9ed"
 COLORS = [TEAL, "#298f86", "#8fa6b4", "#d3dce2", GOLD, "#8a4b57"]
-CATEGORIES = list(MAIN) + ["Preseleccionado", "Pendiente", "Indicio de no elegibilidad", "Excluido"]
-METHODS = {"lexica":"Léxica", "semantica":"Semántica", "estructural":"Estructural", "hibrida":"Híbrida", "sin_asignar":"Sin asignar"}
+SIGNALS = {"lexica":"Léxica", "semantica":"Semántica", "estructural":"Estructural"}
+METHODS = {**SIGNALS, "hibrida": "Combinada", "sin_asignar": "Sin señal"}
 QUALITY = ["Modelo", "Benchmark", "Recuperador", "Comparador", "Validación", "Artefactos"]
-ENV = {"entorno_publico":"Benchmark o proyecto público", "entorno_industrial":"Entorno industrial",
+ENV = {"entorno_publico":"Entorno público documentado", "entorno_industrial":"Entorno industrial",
        "evaluacion_humana":"Evaluación humana", "mencion_costo_tiempo_tokens":"Costo, tiempo o tokens"}
 CMAP = LinearSegmentedColormap.from_list("rev", ["#ffffff", "#cae7e0", "#469589", "#084941"])
 plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":9.5, "text.color":NAVY,
@@ -81,7 +81,7 @@ def flow(s):
     states=s["estados"]
     historical=s["cribado"]["Incluido"]
     new=s["n_matriz"]-historical
-    fig,axes=plt.subplots(1,2,figsize=(10,3.3))
+    fig,axes=plt.subplots(1,2,figsize=(10,3.45))
     for ax in axes:
         ax.axis("off")
         ax.set(xlim=(0,1),ylim=(0,1))
@@ -97,60 +97,73 @@ def flow(s):
             ax.annotate("",xy=(x,.53),xytext=(x,.62),arrowprops={"arrowstyle":"->","color":GRAY})
     a,b=axes
     a.set_title("Matriz de cribado original",weight="bold")
-    b.set_title("Ampliación en la Hoja 4",weight="bold")
+    b.set_title("Identificación complementaria",weight="bold")
     box(a,.07,.70,.86,.22,f"{s['n_cribado']} registros identificados","Fuentes y motivos en el cribado original",NAVY)
     split(a)
-    box(a,.025,.29,.47,.23,f"{s['cribado']['Excluido']} exclusiones",f"{s['duplicados_registrados']} duplicados registrados",GOLD)
-    box(a,.505,.29,.47,.23,f"{historical} incluidos","Decisión histórica",TEAL)
-    a.text(.5,.11,"Fases intermedias sin desglose verificable",ha="center",fontsize=8.4,color=GRAY)
+    box(a,.025,.29,.445,.23,f"{s['cribado']['Excluido']} exclusiones",f"{s['duplicados_registrados']} duplicados registrados",GOLD)
+    box(a,.530,.29,.445,.23,f"{historical} inclusiones","Decisión del cribado original",TEAL)
+    a.text(.5,.14,f"{states[MAIN[0]]} retenidos tras revisión · {states.get(HISTORICAL_REVIEW,0)} excluidos",ha="center",fontsize=8.4,color=NAVY)
+    a.text(.5,.055,"Evaluación de textos completos sin desglose histórico",ha="center",fontsize=8.4,color=GRAY)
     box(b,.07,.70,.86,.22,f"{new} fichas adicionales","Total de resultados de búsqueda no documentado",NAVY)
     split(b)
-    box(b,.025,.29,.47,.23,f"{states[MAIN[1]]} verificados","Comprobación en fuentes primarias",TEAL)
+    box(b,.025,.29,.445,.23,f"{states[MAIN[1]]} verificados","Texto completo comprobado",TEAL)
     remaining=new-states[MAIN[1]]
-    box(b,.505,.29,.47,.23,f"{remaining} en otros estados","Preselección, pendientes y exclusiones",GOLD)
-    b.text(.5,.11,f"{states['Preseleccionado']} preselecciones · {states['Pendiente']} pendientes · {states['Excluido']} excluidos · {states['Indicio de no elegibilidad']} indicios EC2",ha="center",fontsize=8.4,color=GRAY)
+    box(b,.530,.29,.445,.23,f"{remaining} candidatos","Sin dictamen o excluidos",GOLD)
+    b.text(.5,.11,f"{states.get('Preseleccionado',0)} preselecciones · {states.get('Pendiente',0)} pendientes · {states.get('Excluido',0)} excluidos",ha="center",fontsize=8.4,color=GRAY)
     pdf(fig,"flujo")
 
 
-def overview(main, other):
-    all_years=range(min(other["anio_matriz"]), max(other["anio_matriz"])+1)
-    a=main["anio"].value_counts().reindex(all_years,fill_value=0)
-    b=other.loc[~other["estado_analisis"].isin(MAIN),"anio_matriz"].value_counts().reindex(all_years,fill_value=0)
-    states=other["estado_analisis"].value_counts().reindex(CATEGORIES,fill_value=0)
-    fig,axes=plt.subplots(1,2,figsize=(9.1,2.60),gridspec_kw={"width_ratios":[1.0,1.05]})
-    x=np.arange(len(a))
-    axes[0].bar(x-.18,a,.35,color=TEAL,label="Síntesis principal")
-    axes[0].bar(x+.18,b,.35,color="#9eafbc",label="Resto de fichas")
-    axes[0].set(xticks=x,xticklabels=list(all_years))
-    axes[0].tick_params(length=0)
-    axes[0].grid(axis="y",color=LINE)
-    axes[0].set_axisbelow(True)
-    axes[0].legend(frameon=False,loc="upper left",fontsize=8)
-    axes[0].set_title("(a) Año registrado",loc="left",weight="bold")
-    horizontal(axes[1],["Incluido histórico","Verificado","Preseleccionado","Pendiente","Indicio EC2","Excluido"],states)
-    axes[1].set_title("(b) Estado en el análisis",loc="left",weight="bold")
-    fig.subplots_adjust(wspace=.72)
+def overview(main):
+    years=range(int(main["anio"].min()), int(main["anio"].max())+1)
+    frequency=main["anio"].value_counts().reindex(years,fill_value=0)
+    validation=["validacion_ejecucion","validacion_referencia","validacion_humana"]
+    no_signal=main[validation].sum(axis=1).eq(0).astype(int)
+    evidence=main.assign(sin_senal=no_signal)
+    grid=evidence.groupby("tarea")[validation+["sin_senal"]].sum().reindex(TASKS,fill_value=0)
+    grid=grid.loc[main["tarea"].value_counts().reindex(TASKS,fill_value=0).gt(0)]
+    grid.columns=["Ejecución","Referencia","Humana","Sin señal"]
+    fig,axes=plt.subplots(1,2,figsize=(10.9,4.3),gridspec_kw={"width_ratios":[.88,1.22]})
+    horizontal(axes[0],list(years),frequency)
+    axes[0].set_xlabel("Estudios")
+    axes[0].set_title("(a) Año de publicación",loc="left",weight="bold")
+    heat(axes[1],grid,"(b) Tarea y validación documentada")
+    fig.subplots_adjust(wspace=1.15)
     pdf(fig,"panorama")
+    return grid
 
 
 def task_figures(main):
-    ct=main.groupby("tarea")[list(METHODS)].sum().reindex(TASKS,fill_value=0)
-    ct.columns=list(METHODS.values())
-    fig,ax=plt.subplots(figsize=(8.6,4.05))
-    heat(ax,ct)
+    counts_by_task=main["tarea"].value_counts().reindex(TASKS,fill_value=0)
+    used=counts_by_task[counts_by_task.gt(0)].index
+    ct=main.groupby("tarea")[list(SIGNALS)].sum().reindex(used,fill_value=0)
+    ct.columns=list(SIGNALS.values())
+    combined=main.groupby("tarea")[["hibrida","sin_asignar"]].sum().reindex(used,fill_value=0)
+    combined.columns=["Combinada","Sin señal"]
+    fig,axes=plt.subplots(1,2,figsize=(9.6,4.2),gridspec_kw={"width_ratios":[1.4,1]})
+    heat(axes[0],ct,"(a) Tipo de señal")
+    heat(axes[1],combined,"(b) Combinación y cobertura",row_labels=[""]*len(ct))
+    fig.subplots_adjust(wspace=.08)
     pdf(fig,"recuperacion")
     top=main.assign(benchmark=main["benchmarks"].str.split("|")).explode("benchmark")
     top=top[top["benchmark"].ne("")]
     order=list(top["benchmark"].value_counts().head(6).index)
     if not order:
         raise ValueError("La figura requiere benchmarks identificados")
-    bench=pd.crosstab(top["tarea"],top["benchmark"]).reindex(index=TASKS,columns=order,fill_value=0)
-    bench.columns=[v.replace("SWE-bench ","SWE-\n") for v in bench.columns]
-    env=main.groupby("tarea")[list(ENV)].sum().reindex(TASKS,fill_value=0)
+    bench=pd.crosstab(top["tarea"],top["benchmark"]).reindex(index=used,columns=order,fill_value=0)
+    short_labels={
+        "SWE-bench Lite":"SWE-bench\nLite",
+        "SWE-bench Verified":"SWE-bench\nVerified",
+        "SWE-bench sin variante":"SWE-bench\nsin variante",
+        "CrossCodeEval":"CrossCode\nEval",
+        "CrossCodeLongEval":"CrossCode\nLongEval",
+    }
+    bench.columns=[short_labels.get(v,v) for v in bench.columns]
+    env=main.groupby("tarea")[list(ENV)].sum().reindex(used,fill_value=0)
     env.columns=["Público","Industrial","Humana","Recursos"]
     fig,axes=plt.subplots(1,2,figsize=(11.4,4.30),gridspec_kw={"width_ratios":[1.42,1]})
     heat(axes[0],bench,"(a) Benchmarks más registrados")
-    heat(axes[1],env,"(b) Condiciones de evaluación",row_labels=[""]*len(TASKS))
+    axes[0].tick_params(axis="x",labelsize=7.5)
+    heat(axes[1],env,"(b) Condiciones de evaluación",row_labels=[""]*len(used))
     fig.subplots_adjust(wspace=.08)
     pdf(fig,"contextos")
     return ct,bench,env
@@ -175,20 +188,6 @@ def quality_figure(main):
     return qual
 
 
-def contrast_figure(contrasts):
-    pct=contrasts[contrasts["unidad"].eq("porcentaje")].copy()
-    fig,ax=plt.subplots(figsize=(9.2,2.86))
-    ys=np.arange(len(pct))
-    ax.hlines(ys,pct["valor_base"],pct["valor_intervencion"],color=LINE,lw=5)
-    ax.scatter(pct["valor_base"],ys,color=GOLD,label="Comparador",zorder=3)
-    ax.scatter(pct["valor_intervencion"],ys,color=TEAL,label="Intervención",zorder=3)
-    ax.set(yticks=ys,yticklabels=pct["caso"].tolist(),xlim=(0,100),xlabel="Resultado informado (%)")
-    ax.invert_yaxis()
-    ax.tick_params(length=0)
-    ax.grid(axis="x",color=LINE)
-    ax.legend(frameon=False,ncol=2,loc="lower left",bbox_to_anchor=(0,1.00))
-    pdf(fig,"contrastes")
-
 
 def sensitivity(main):
     filtered=main[main["suma_calidad"].ge(6) & main["comparador"].ge(1)]
@@ -196,19 +195,10 @@ def sensitivity(main):
         raise ValueError("Subconjunto vacío con la regla de sensibilidad")
     hist=main[main["estado_analisis"].eq(MAIN[0])]
     sub={"Histórico":hist,"Principal":main,"Reporte más explícito":filtered}
-    keys={"lexica":"Léxica","semantica":"Semántica","estructural":"Estructural","hibrida":"Híbrida"}
     figures={}
-    fig,ax=plt.subplots(figsize=(9.0,2.8))
-    for i,(label,df) in enumerate(sub.items()):
-        figs={k:int(df[k].sum()) for k in keys}
-        figures[label]={"n":len(df),"familias":figs,"tareas":counts(df["tarea"])}
-        ax.bar(np.arange(len(keys))+(i-1)*.24,[n*100/len(df) for n in figs.values()],width=.22,color=[GRAY,TEAL,"#86b9ad"][i],label=f"{label} (n={len(df)})")
-    ax.set(xticks=range(len(keys)),xticklabels=list(keys.values()),ylabel="% de estudios")
-    ax.tick_params(length=0)
-    ax.legend(frameon=False,ncol=3,loc="lower left",bbox_to_anchor=(0,1.00),fontsize=7.8)
-    ax.grid(axis="y",color=LINE)
-    ax.set_axisbelow(True)
-    pdf(fig,"sensibilidad")
+    for label,df in sub.items():
+        families={k:int(df[k].sum()) for k in (*SIGNALS,"hibrida")}
+        figures[label]={"n":len(df),"familias":families,"tareas":counts(df["tarea"])}
     return figures
 
 
@@ -233,12 +223,11 @@ def main():
     pool=all_studies[all_studies["estado_analisis"].isin(MAIN)].merge(report,on="id",validate="one_to_one")
     assert len(pool)==s["n_principal"] and len(all_studies)==s["n_matriz"]
     assert set(contrasts["id"])<=set(pool["id"])
-    pool["sin_asignar"]=pool[list(METHODS)[:-1]].sum(axis=1).eq(0).astype(int)
+    pool["sin_asignar"]=pool[list(SIGNALS)].sum(axis=1).eq(0).astype(int)
     flow(s)
-    overview(pool,all_studies)
+    validation=overview(pool)
     ct,bench,env=task_figures(pool)
     qual=quality_figure(pool)
-    contrast_figure(contrasts)
     sens=sensitivity(pool)
     n=len(pool)
     stats={
@@ -246,13 +235,15 @@ def main():
         "familias":{k:int(pool[k].sum()) for k in METHODS},"escenarios":{k:int(pool[k].sum()) for k in ENV},
         "rubrica":{k:{str(j):int(v) for j,v in r.items()} for k,r in qual.iterrows()},
         "sensibilidad":sens,"benchmarks_figura":list(bench.columns),"contrastes":len(contrasts),
+        "validacion_por_tarea":{t:{k:int(v) for k,v in row.items()} for t,row in validation.iterrows()},
     }
     (DATA/"recuentos.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n")
     state=s["estados"]
     vars={
         "nMatriz":s["n_matriz"],"nRegistros":s["n_cribado"],"nPrincipal":n,
-        "nHistorico":state[MAIN[0]],"nVerificado":state[MAIN[1]],"nAmpliacion":s["n_matriz"]-state[MAIN[0]],
-        "nPreseleccion":state["Preseleccionado"],"nPendiente":state["Pendiente"],"nIndicio":state["Indicio de no elegibilidad"],
+        "nHistorico":state[MAIN[0]],"nVerificado":state[MAIN[1]],"nAmpliacion":s["n_matriz"]-s["cribado"]["Incluido"],
+        "nBaseHistorica":s["cribado"]["Incluido"],"nRevisionH":state.get(HISTORICAL_REVIEW,0),
+        "nPreseleccion":state["Preseleccionado"],"nPendiente":state["Pendiente"],"nIndicio":state.get("Indicio de no elegibilidad",0),
         "nExcluidoNuevo":state["Excluido"],"nExcluidoHistorico":s["cribado"]["Excluido"],"nDuplicados":s["duplicados_registrados"],
         "nReparacion":stats["tareas"].get("Reparación",0),"nAutocompletado":stats["tareas"].get("Autocompletado",0),
         "nSemantica":stats["familias"]["semantica"],"nEstructural":stats["familias"]["estructural"],"nLexica":stats["familias"]["lexica"],
@@ -278,7 +269,6 @@ def main():
         return " & ".join(cells)+r" \\"+"\n"
     def table_file(filename,name,content):
         (DATA/filename).write_text("\\newcommand{\\"+name+"}{%\n"+content+"}\n",encoding="utf-8")
-    table_file("fuentes_ampliacion.tex","filasFuentes","".join(texrow(latex(k),str(v)) for k,v in sorted(s["fuentes_ampliacion"].items(),key=lambda t:(-t[1],t[0]))))
     table_file("tabla_contrastes.tex","filasContrastes","".join(texrow(
         latex(f"{r.caso} ({r.id})")+" \\cite{"+r.clave+"}",latex(f"{r.benchmark}. {r.metrica}."),
         latex(f"{r.comparador} {fmt(r.valor_base)} → {r.intervencion} {fmt(r.valor_intervencion)}") if r.unidad=="conteo" else
@@ -287,13 +277,20 @@ def main():
     ) for r in contrasts.itertuples()).replace("→",r"$\rightarrow$"))
     catalog_lines=[]
     for row in pool.sort_values("id").itertuples():
-        url=row.url_texto or row.url_matriz
+        url=(f"https://doi.org/{row.identificador_edicion}" if row.identificador_edicion.startswith("10.")
+             else row.url_texto or row.url_matriz)
         escaped_url=url.replace("%", r"\%").replace("#", r"\#")
         code=rf"\texttt{{{row.id}}}"
         link=rf"\href{{{escaped_url}}}{{{code}}}" if url.startswith(("https://","http://")) else code
         title=latex(row.titulo)
         catalog_lines.append(rf"\item {link}. {title} ({row.anio})."+"\n")
     (DATA/"catalogo.tex").write_text("".join(catalog_lines),encoding="utf-8")
+    resolutions=pd.read_csv(DATA/"resoluciones_elegibilidad.csv",keep_default_na=False)
+    headings=[]
+    for row in resolutions.itertuples():
+        label=rf"\href{{{row.url}}}{{\texttt{{ART-{int(row.numero):03d}}}}}"
+        headings.append(rf"\item {label} (\textbf{{{latex(row.criterio)}}}). {latex(row.decision)}" + "\n")
+    (DATA/"exclusiones_detalladas.tex").write_text("".join(headings),encoding="utf-8")
     table_file("tabla_sensibilidad.tex","filasSensibilidad","".join(texrow(latex(k),str(v["n"]),*(str(v["familias"][f]) for f in ("lexica","semantica","estructural","hibrida"))) for k,v in sens.items()))
     print(json.dumps(stats,ensure_ascii=False,indent=2))
 
