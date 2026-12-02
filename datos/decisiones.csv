@@ -1,0 +1,485 @@
+fila,fuente,decisión,motivo,id_incluido
+5,IEEE Xplore,Incluido,,ART-001
+6,IEEE Xplore,Incluido,,ART-002
+7,IEEE Xplore,Excluido,EC3,
+8,IEEE Xplore,Incluido,,ART-003
+9,IEEE Xplore,Incluido,,ART-004
+10,IEEE Xplore,Incluido,,ART-005
+11,IEEE Xplore,Incluido,,ART-006
+12,IEEE Xplore,Excluido,EC4,
+13,IEEE Xplore,Incluido,,ART-007
+14,IEEE Xplore,Excluido,EC3,
+15,IEEE Xplore,Incluido,,ART-008
+16,IEEE Xplore,Excluido,EC4,
+17,IEEE Xplore,Incluido,,ART-009
+18,IEEE Xplore,Incluido,,ART-010
+19,IEEE Xplore,Incluido,,ART-011
+20,IEEE Xplore,Incluido,,ART-012
+21,IEEE Xplore,Excluido,EC3,
+22,IEEE Xplore,Incluido,,ART-013
+23,IEEE Xplore,Excluido,EC4,
+24,IEEE Xplore,Incluido,,ART-014
+25,IEEE Xplore,Incluido,,ART-015
+26,IEEE Xplore,Excluido,EC4,
+27,IEEE Xplore,Incluido,,ART-016
+28,IEEE Xplore,Excluido,EC4,
+29,IEEE Xplore,Excluido,EC2,
+30,IEEE Xplore,Excluido,EC2,
+31,IEEE Xplore,Excluido,EC2,
+32,IEEE Xplore,Incluido,,ART-017
+33,IEEE Xplore,Incluido,,ART-018
+34,IEEE Xplore,Incluido,,ART-019
+35,IEEE Xplore,Excluido,EC2,
+36,IEEE Xplore,Excluido,EC7,
+37,IEEE Xplore,Incluido,,ART-020
+38,IEEE Xplore,Excluido,EC4,
+39,IEEE Xplore,Excluido,EC3,
+40,IEEE Xplore,Excluido,EC2,
+41,IEEE Xplore,Incluido,,ART-021
+42,IEEE Xplore,Incluido,,ART-022
+43,IEEE Xplore,Excluido,EC4,
+44,IEEE Xplore,Excluido,EC2,
+45,IEEE Xplore,Excluido,EC3,
+46,IEEE Xplore,Incluido,,ART-023
+47,IEEE Xplore,Incluido,,ART-024
+48,IEEE Xplore,Incluido,,ART-025
+49,IEEE Xplore,Incluido,,ART-026
+50,IEEE Xplore,Incluido,,ART-027
+51,IEEE Xplore,Incluido,,ART-028
+52,IEEE Xplore,Incluido,,ART-029
+53,IEEE Xplore,Incluido,,ART-030
+54,IEEE Xplore,Incluido,,ART-031
+55,IEEE Xplore,Incluido,,ART-032
+56,IEEE Xplore,Incluido,,ART-033
+57,IEEE Xplore,Incluido,,ART-034
+58,IEEE Xplore,Excluido,EC3,
+59,IEEE Xplore,Excluido,EC2,
+60,IEEE Xplore,Incluido,,ART-035
+61,IEEE Xplore,Excluido,EC2,
+62,IEEE Xplore,Incluido,,ART-036
+63,IEEE Xplore,Excluido,EC7,
+64,IEEE Xplore,Excluido,EC4,
+65,IEEE Xplore,Incluido,,ART-037
+66,IEEE Xplore,Incluido,,ART-038
+67,IEEE Xplore,Incluido,,ART-039
+68,IEEE Xplore,Incluido,,ART-040
+69,IEEE Xplore,Incluido,,ART-041
+70,IEEE Xplore,Incluido,,ART-042
+71,IEEE Xplore,Excluido,EC2,
+72,IEEE Xplore,Incluido,,ART-043
+73,IEEE Xplore,Excluido,EC7,
+74,IEEE Xplore,Excluido,EC3,
+75,IEEE Xplore,Incluido,,ART-044
+76,IEEE Xplore,Incluido,,ART-045
+77,IEEE Xplore,Incluido,,ART-046
+78,IEEE Xplore,Incluido,,ART-047
+79,IEEE Xplore,Incluido,,ART-048
+80,IEEE Xplore,Incluido,,ART-049
+81,IEEE Xplore,Incluido,,ART-050
+82,IEEE Xplore,Incluido,,ART-051
+83,IEEE Xplore,Incluido,,ART-052
+84,IEEE Xplore,Incluido,,ART-053
+85,IEEE Xplore,Excluido,EC2,
+86,IEEE Xplore,Incluido,,ART-054
+87,IEEE Xplore,Excluido,EC2,
+88,IEEE Xplore,Incluido,,ART-055
+89,IEEE Xplore,Incluido,,ART-056
+90,IEEE Xplore,Incluido,,ART-057
+91,IEEE Xplore,Incluido,,ART-058
+92,IEEE Xplore,Excluido,EC7,
+93,IEEE Xplore,Excluido,EC2,
+94,IEEE Xplore,Excluido,EC2,
+95,ACM Digital Library,Incluido,,ART-059
+96,ACM Digital Library,Incluido,,ART-060
+97,ACM Digital Library,Incluido,,ART-061
+98,ACM Digital Library,Excluido,EC2,
+99,ACM Digital Library,Excluido,Duplicado,
+100,ACM Digital Library,Incluido,,ART-062
+101,ACM Digital Library,Incluido,,ART-063
+102,ACM Digital Library,Incluido,,ART-064
+103,ACM Digital Library,Excluido,EC2,
+104,ACM Digital Library,Incluido,,ART-065
+105,ACM Digital Library,Incluido,,ART-066
+106,ACM Digital Library,Excluido,EC2,
+107,ACM Digital Library,Incluido,,ART-067
+108,ACM Digital Library,Excluido,EC2,
+109,ACM Digital Library,Excluido,EC2,
+110,ACM Digital Library,Excluido,EC2,
+111,ACM Digital Library,Excluido,EC2,
+112,ACM Digital Library,Excluido,EC2,
+113,ACM Digital Library,Excluido,EC2,
+114,ACM Digital Library,Incluido,,ART-068
+115,ACM Digital Library,Excluido,EC2,
+116,ACM Digital Library,Excluido,EC2,
+117,ACM Digital Library,Incluido,,ART-069
+118,ACM Digital Library,Incluido,,ART-070
+119,ACM Digital Library,Excluido,EC2,
+120,ACM Digital Library,Incluido,,ART-071
+121,ACM Digital Library,Incluido,,ART-072
+122,ACM Digital Library,Excluido,EC2,
+123,ACM Digital Library,Excluido,Duplicado,
+124,ACM Digital Library,Incluido,,ART-073
+125,ACM Digital Library,Excluido,Duplicado,
+126,ACM Digital Library,Incluido,,ART-074
+127,arXiv,Excluido,EC2,
+128,arXiv,Excluido,EC3,
+129,arXiv,Excluido,EC2,
+130,arXiv,Excluido,EC2,
+131,arXiv,Excluido,EC2,
+132,arXiv,Excluido,EC2,
+133,arXiv,Excluido,EC2,
+134,arXiv,Excluido,EC2,
+135,arXiv,Excluido,EC2,
+136,arXiv,Excluido,EC2,
+137,arXiv,Excluido,EC4,
+138,arXiv,Excluido,EC2,
+139,arXiv,Excluido,EC2,
+140,arXiv,Excluido,EC2,
+141,arXiv,Excluido,EC2,
+142,arXiv,Excluido,EC2,
+143,arXiv,Excluido,EC2,
+144,arXiv,Excluido,EC2,
+145,arXiv,Excluido,EC5,
+146,arXiv,Excluido,EC5,
+147,arXiv,Excluido,EC4,
+148,arXiv,Excluido,EC2,
+149,arXiv,Excluido,EC2,
+150,arXiv,Excluido,EC2,
+151,arXiv,Excluido,EC2,
+152,arXiv,Excluido,EC4,
+153,arXiv,Excluido,EC4,
+154,arXiv,Excluido,EC2,
+155,arXiv,Excluido,EC2,
+156,arXiv,Excluido,EC5,
+157,arXiv,Excluido,EC5,
+158,arXiv,Excluido,EC2,
+159,arXiv,Excluido,EC2,
+160,arXiv,Excluido,EC2,
+161,arXiv,Excluido,EC2,
+162,arXiv,Excluido,EC5,
+163,arXiv,Excluido,EC2,
+164,arXiv,Excluido,EC2,
+165,arXiv,Excluido,EC4,
+166,arXiv,Excluido,EC2,
+167,arXiv,Excluido,EC2,
+168,arXiv,Excluido,EC5,
+169,arXiv,Excluido,EC2,
+170,arXiv,Excluido,EC2,
+171,arXiv,Excluido,EC2,
+172,arXiv,Excluido,EC2,
+173,arXiv,Excluido,EC2,
+174,arXiv,Excluido,EC2,
+175,arXiv,Excluido,EC2,
+176,arXiv,Excluido,EC2,
+177,arXiv,Excluido,EC7,
+178,arXiv,Excluido,EC2,
+179,arXiv,Excluido,EC5,
+180,arXiv,Excluido,EC2,
+181,arXiv,Excluido,EC2,
+182,arXiv,Excluido,EC2,
+183,arXiv,Excluido,EC2,
+184,arXiv,Excluido,EC5,
+185,arXiv,Excluido,EC2,
+186,arXiv,Excluido,EC2,
+187,arXiv,Excluido,EC2,
+188,arXiv,Excluido,EC2,
+189,arXiv,Excluido,EC2,
+190,arXiv,Excluido,EC4,
+191,arXiv,Excluido,EC5,
+192,arXiv,Excluido,EC2,
+193,arXiv,Excluido,EC2,
+194,arXiv,Excluido,EC4,
+195,arXiv,Excluido,EC2,
+196,arXiv,Excluido,EC2,
+197,arXiv,Excluido,EC2,
+198,arXiv,Excluido,EC7,
+199,arXiv,Excluido,EC2,
+200,arXiv,Excluido,EC2,
+201,arXiv,Excluido,EC2,
+202,arXiv,Excluido,EC2,
+203,arXiv,Excluido,EC5,
+204,arXiv,Excluido,EC2,
+205,arXiv,Excluido,EC2,
+206,arXiv,Excluido,EC2,
+207,arXiv,Excluido,EC2,
+208,arXiv,Excluido,EC5,
+209,arXiv,Excluido,EC5,
+210,arXiv,Excluido,EC2,
+211,arXiv,Excluido,EC2,
+212,arXiv,Excluido,EC2,
+213,arXiv,Excluido,EC2,
+214,arXiv,Excluido,EC2,
+215,arXiv,Excluido,EC2,
+216,arXiv,Excluido,EC5,
+217,arXiv,Excluido,EC2,
+218,arXiv,Excluido,EC4,
+219,arXiv,Excluido,EC2,
+220,arXiv,Excluido,EC2,
+221,arXiv,Excluido,EC2,
+222,arXiv,Excluido,EC2,
+223,arXiv,Excluido,EC2,
+224,arXiv,Excluido,EC4,
+225,arXiv,Excluido,EC2,
+226,arXiv,Excluido,EC2,
+227,arXiv,Excluido,EC2,
+228,arXiv,Excluido,EC2,
+229,arXiv,Excluido,EC2,
+230,arXiv,Excluido,EC2,
+231,arXiv,Excluido,EC5,
+232,arXiv,Excluido,EC2,
+233,arXiv,Excluido,EC2,
+234,arXiv,Excluido,EC2,
+235,arXiv,Excluido,EC2,
+236,arXiv,Excluido,EC7,
+237,arXiv,Excluido,EC2,
+238,arXiv,Excluido,EC7,
+239,arXiv,Excluido,EC2,
+240,arXiv,Excluido,EC2,
+241,arXiv,Excluido,EC2,
+242,arXiv,Excluido,EC2,
+243,arXiv,Excluido,EC2,
+244,arXiv,Excluido,EC2,
+245,arXiv,Excluido,EC2,
+246,arXiv,Excluido,EC2,
+247,arXiv,Excluido,EC2,
+248,arXiv,Excluido,EC2,
+249,arXiv,Excluido,EC2,
+250,arXiv,Excluido,EC2,
+251,arXiv,Excluido,EC2,
+252,arXiv,Excluido,EC5,
+253,arXiv,Excluido,EC4,
+254,arXiv,Excluido,EC2,
+255,arXiv,Excluido,EC2,
+256,arXiv,Excluido,EC2,
+257,arXiv,Excluido,EC2,
+258,arXiv,Excluido,EC2,
+259,arXiv,Excluido,EC2,
+260,arXiv,Excluido,EC2,
+261,arXiv,Excluido,EC2,
+262,arXiv,Excluido,EC2,
+263,arXiv,Excluido,EC2,
+264,arXiv,Excluido,EC2,
+265,arXiv,Excluido,EC2,
+266,arXiv,Excluido,EC2,
+267,arXiv,Excluido,EC2,
+268,arXiv,Excluido,EC2,
+269,arXiv,Excluido,EC5,
+270,arXiv,Excluido,EC2,
+271,arXiv,Excluido,EC2,
+272,arXiv,Excluido,EC2,
+273,arXiv,Excluido,EC2,
+274,arXiv,Excluido,EC2,
+275,arXiv,Excluido,EC2,
+276,arXiv,Excluido,EC5,
+277,arXiv,Excluido,EC5,
+278,arXiv,Excluido,EC2,
+279,arXiv,Excluido,EC4,
+280,arXiv,Excluido,EC2,
+281,arXiv,Excluido,EC2,
+282,arXiv,Excluido,EC2,
+283,arXiv,Excluido,EC2,
+284,arXiv,Excluido,EC2,
+285,arXiv,Excluido,EC2,
+286,arXiv,Excluido,EC2,
+287,arXiv,Excluido,EC2,
+288,arXiv,Excluido,EC2,
+289,arXiv,Excluido,EC2,
+290,arXiv,Excluido,EC2,
+291,arXiv,Excluido,EC2,
+292,arXiv,Excluido,EC2,
+293,arXiv,Excluido,EC5,
+294,arXiv,Excluido,EC2,
+295,arXiv,Excluido,EC2,
+296,arXiv,Excluido,EC2,
+297,arXiv,Excluido,EC4,
+298,arXiv,Excluido,EC2,
+299,arXiv,Excluido,EC2,
+300,arXiv,Excluido,EC2,
+301,arXiv,Excluido,EC2,
+302,arXiv,Excluido,EC2,
+303,arXiv,Excluido,EC2,
+304,arXiv,Excluido,EC2,
+305,arXiv,Excluido,EC2,
+306,arXiv,Excluido,EC4,
+307,arXiv,Excluido,EC2,
+308,arXiv,Excluido,EC2,
+309,arXiv,Excluido,EC2,
+310,arXiv,Excluido,EC7,
+311,arXiv,Excluido,EC2,
+312,arXiv,Excluido,EC2,
+313,arXiv,Excluido,EC2,
+314,arXiv,Excluido,EC5,
+315,arXiv,Excluido,EC2,
+316,arXiv,Excluido,EC2,
+317,arXiv,Excluido,EC2,
+318,arXiv,Excluido,EC2,
+319,arXiv,Excluido,EC2,
+320,arXiv,Excluido,EC2,
+321,arXiv,Excluido,EC2,
+322,arXiv,Excluido,EC2,
+323,arXiv,Excluido,EC2,
+324,arXiv,Excluido,EC2,
+325,arXiv,Excluido,EC2,
+326,arXiv,Excluido,EC2,
+327,OpenAlex,Excluido,EC4,
+328,OpenAlex,Excluido,Duplicado,
+329,OpenAlex,Incluido,,ART-075
+330,OpenAlex,Excluido,Duplicado,
+331,OpenAlex,Incluido,,ART-076
+332,OpenAlex,Incluido,,ART-077
+333,OpenAlex,Excluido,Duplicado,
+334,OpenAlex,Excluido,Duplicado,
+335,OpenAlex,Excluido,Duplicado,
+336,OpenAlex,Excluido,Duplicado,
+337,OpenAlex,Excluido,EC4,
+338,OpenAlex,Incluido,,ART-078
+339,OpenAlex,Excluido,Duplicado,
+340,OpenAlex,Excluido,Duplicado,
+341,OpenAlex,Excluido,Duplicado,
+342,OpenAlex,Excluido,EC2,
+343,OpenAlex,Excluido,EC2,
+344,OpenAlex,Excluido,Duplicado,
+345,OpenAlex,Incluido,,ART-079
+346,OpenAlex,Excluido,Duplicado,
+347,OpenAlex,Incluido,,ART-080
+348,OpenAlex,Incluido,,ART-081
+349,OpenAlex,Excluido,Duplicado,
+350,OpenAlex,Excluido,EC2,
+351,OpenAlex,Excluido,Duplicado,
+352,OpenAlex,Excluido,Duplicado,
+353,OpenAlex,Excluido,Duplicado,
+354,OpenAlex,Excluido,Duplicado,
+355,OpenAlex,Excluido,Duplicado,
+356,OpenAlex,Excluido,EC2,
+357,OpenAlex,Incluido,,ART-082
+358,OpenAlex,Excluido,Duplicado,
+359,OpenAlex,Incluido,,ART-083
+360,OpenAlex,Excluido,EC2,
+361,OpenAlex,Incluido,,ART-084
+362,OpenAlex,Excluido,Duplicado,
+363,OpenAlex,Excluido,Duplicado,
+364,OpenAlex,Excluido,Duplicado,
+365,OpenAlex,Excluido,Duplicado,
+366,OpenAlex,Excluido,Duplicado,
+367,OpenAlex,Excluido,Duplicado,
+368,OpenAlex,Excluido,EC2,
+369,OpenAlex,Excluido,EC2,
+370,OpenAlex,Incluido,,ART-085
+371,OpenAlex,Excluido,EC3,
+372,OpenAlex,Excluido,Duplicado,
+373,OpenAlex,Incluido,,ART-086
+374,OpenAlex,Excluido,Duplicado,
+375,OpenAlex,Excluido,EC2,
+376,OpenAlex,Excluido,Duplicado,
+377,OpenAlex,Excluido,Duplicado,
+378,OpenAlex,Excluido,EC2,
+379,OpenAlex,Excluido,EC2,
+380,OpenAlex,Incluido,,ART-087
+381,OpenAlex,Excluido,Duplicado,
+382,OpenAlex,Excluido,Duplicado,
+383,OpenAlex,Incluido,,ART-088
+384,OpenAlex,Excluido,Duplicado,
+385,OpenAlex,Excluido,Duplicado,
+386,OpenAlex,Excluido,EC2,
+387,OpenAlex,Incluido,,ART-089
+388,OpenAlex,Excluido,Duplicado,
+389,OpenAlex,Excluido,EC4,
+390,OpenAlex,Excluido,Duplicado,
+391,OpenAlex,Excluido,EC2,
+392,OpenAlex,Excluido,Duplicado,
+393,OpenAlex,Excluido,EC4,
+394,OpenAlex,Incluido,,ART-090
+395,OpenAlex,Incluido,,ART-091
+396,OpenAlex,Excluido,Duplicado,
+397,OpenAlex,Excluido,Duplicado,
+398,OpenAlex,Incluido,,ART-092
+399,OpenAlex,Excluido,Duplicado,
+400,OpenAlex,Excluido,Duplicado,
+401,OpenAlex,Excluido,EC4,
+402,OpenAlex,Incluido,,ART-093
+403,OpenAlex,Excluido,EC2,
+404,OpenAlex,Excluido,EC4,
+405,OpenAlex,Excluido,Duplicado,
+406,OpenAlex,Excluido,EC7,
+407,OpenAlex,Excluido,EC2,
+408,OpenAlex,Excluido,Duplicado,
+409,OpenAlex,Excluido,EC2,
+410,OpenAlex,Excluido,Duplicado,
+411,OpenAlex,Excluido,EC3,
+412,OpenAlex,Excluido,EC3,
+413,OpenAlex,Excluido,EC4,
+414,OpenAlex,Incluido,,ART-094
+415,OpenAlex,Incluido,,ART-095
+416,OpenAlex,Incluido,,ART-096
+417,OpenAlex,Excluido,Duplicado,
+418,OpenAlex,Incluido,,ART-097
+419,OpenAlex,Excluido,Duplicado,
+420,OpenAlex,Incluido,,ART-098
+421,OpenAlex,Excluido,EC7,
+422,OpenAlex,Incluido,,ART-099
+423,OpenAlex,Incluido,,ART-100
+424,OpenAlex,Incluido,,ART-101
+425,OpenAlex,Incluido,,ART-102
+426,OpenAlex,Incluido,,ART-103
+427,OpenAlex,Excluido,EC4,
+428,OpenAlex,Excluido,Duplicado,
+429,OpenAlex,Incluido,,ART-104
+430,OpenAlex,Excluido,EC4,
+431,OpenAlex,Incluido,,ART-105
+432,OpenAlex,Incluido,,ART-106
+433,OpenAlex,Excluido,Abstract no encontrado,
+434,OpenAlex,Incluido,,ART-107
+435,OpenAlex,Excluido,Duplicado,
+436,OpenAlex,Incluido,,ART-108
+437,OpenAlex,Incluido,,ART-109
+438,OpenAlex,Incluido,,ART-110
+439,OpenAlex,Incluido,,ART-111
+440,OpenAlex,Excluido,Abstract no encontrado,
+441,OpenAlex,Excluido,EC7,
+442,OpenAlex,Incluido,,ART-112
+443,OpenAlex,Incluido,,ART-113
+444,OpenAlex,Excluido,EC4,
+445,OpenAlex,Excluido,EC2,
+446,OpenAlex,Excluido,EC7,
+447,OpenAlex,Incluido,,ART-114
+448,OpenAlex,Incluido,,ART-115
+449,OpenAlex,Incluido,,ART-116
+450,OpenAlex,Incluido,,ART-117
+451,OpenAlex,Excluido,EC7,
+452,OpenAlex,Excluido,Duplicado,
+453,OpenAlex,Excluido,Duplicado,
+454,OpenAlex,Excluido,Duplicado,
+455,OpenAlex,Incluido,,ART-118
+456,OpenAlex,Excluido,EC7,
+457,OpenAlex,Excluido,EC7,
+458,OpenAlex,Excluido,EC7,
+459,OpenAlex,Excluido,Duplicado,
+460,OpenAlex,Excluido,EC7,
+461,OpenAlex,Excluido,EC7,
+462,OpenAlex,Excluido,EC2,
+463,OpenAlex,Incluido,,ART-119
+464,OpenAlex,Excluido,Duplicado,
+465,OpenAlex,Incluido,,ART-120
+466,OpenAlex,Incluido,,ART-121
+467,OpenAlex,Excluido,EC2,
+468,OpenAlex,Excluido,EC4,
+469,OpenAlex,Excluido,Duplicado,
+470,OpenAlex,Excluido,EC4,
+471,OpenAlex,Excluido,EC7,
+472,OpenAlex,Excluido,EC7,
+473,OpenAlex,Excluido,Duplicado,
+474,OpenAlex,Excluido,Duplicado,
+475,OpenAlex,Excluido,Abstract no encontrado,
+476,OpenAlex,Excluido,EC2,
+477,OpenAlex,Incluido,,ART-122
+478,OpenAlex,Excluido,EC5,
+479,OpenAlex,Incluido,,ART-123
+480,OpenAlex,Incluido,,ART-124
+481,OpenAlex,Excluido,Duplicado,
+482,OpenAlex,Incluido,,ART-125
+483,OpenAlex,Excluido,Duplicado,
+484,OpenAlex,Incluido,,ART-126
+485,OpenAlex,Excluido,EC2,
+486,OpenAlex,Excluido,EC2,
+487,OpenAlex,Excluido,EC7,
+488,OpenAlex,Excluido,Duplicado,

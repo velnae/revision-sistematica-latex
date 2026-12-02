@@ -1,0 +1,345 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{geometry}
+\geometry{left=0.72in,right=0.72in,top=0.71in,bottom=0.69in,columnsep=0.26in}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{flushend}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,allcolors=blue!52!black,
+  pdftitle={Revisión sistemática sobre la aplicación de grandes modelos de lenguaje y generación aumentada por recuperación en el mantenimiento y evolución de software},
+  pdfsubject={Ingeniería de software, mantenimiento, modelos de lenguaje y recuperación de contexto}}
+\input glyphtounicode
+\pdfgentounicode=1
+\urlstyle{same}
+\graphicspath{{figuras/}}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection.}
+\makeatother
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pct}[1]{#1\,\%}
+\newcommand{\id}[1]{\mbox{\texttt{ART-#1}}}
+\newcommand{\heading}[1]{\medskip\noindent\textbf{#1}\enspace}
+\raggedbottom
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{topnumber}{2}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.66}
+\renewcommand{\dblfloatpagefraction}{0.62}
+\emergencystretch=2em
+\hyphenation{re-po-si-to-rio re-po-si-to-rios man-te-ni-mien-to ex-pe-ri-men-tal}
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+{\LARGE\bfseries Revisión sistemática sobre la aplicación de grandes modelos de lenguaje y generación aumentada por recuperación en el mantenimiento y evolución de software\par}
+\vspace{11pt}
+\end{center}
+\begin{minipage}{\textwidth}\small
+\textbf{Resumen.} El mantenimiento de software exige identificar las partes de un sistema que sustentan un cambio y comprobar que la modificación conserva el comportamiento esperado. Esta revisión analiza cómo los grandes modelos de lenguaje (LLM) incorporan contexto recuperado para apoyar esas actividades. Se sintetizó un corpus definitivo de 126 estudios seleccionados de 484 registros de IEEE Xplore, ACM Digital Library, arXiv y OpenAlex. Se caracterizaron los contextos de aplicación, las estrategias de recuperación y las condiciones de evaluación. Reparación y depuración reunió 34 estudios (\pct{27,0}) y refactorización y evolución, 14 (\pct{11,1}). Se asignó al menos una familia de recuperación a 87 fichas. La recuperación semántica o vectorial se documentó en 60, la estructural en 28, la léxica en 22 y la híbrida en 21, con categorías superpuestas. Los casos examinados muestran mejoras bajo comparadores específicos y resultados sensibles a la tarea, al corpus recuperable y al criterio de éxito. La heterogeneidad de las evaluaciones limita la comparación directa. La evidencia respalda evaluar la recuperación con el mismo modelo, el mismo presupuesto y una validación acorde con el cambio de software.
+
+\textbf{Palabras clave.} Grandes modelos de lenguaje, generación aumentada por recuperación, mantenimiento de software, evolución de software, recuperación de contexto.
+
+\medskip
+\textbf{Abstract.} Software maintenance involves identifying the parts of a system that inform each change and verifying that the change preserves its expected behavior. This review examines how large language models (LLMs) use retrieved context to support these activities. The final corpus comprised 126 studies selected from 484 records in IEEE Xplore, ACM Digital Library, arXiv, and OpenAlex. The synthesis characterized application contexts, retrieval strategies, and evaluation settings. Repair and debugging accounted for 34 studies (27.0\%), and refactoring and evolution accounted for 14 (11.1\%). At least one retrieval family could be assigned to 87 extraction records. Semantic or vector retrieval was documented in 60, structural retrieval in 28, lexical retrieval in 22, and hybrid retrieval in 21, with overlapping labels. The cases examined show gains under specific comparisons, along with results that depend on the task, available retrieval corpus, and success criterion. Evaluation heterogeneity limits direct comparison. The findings support evaluating retrieval under matched model and budget conditions and validating outcomes against the intended software change.
+
+\textbf{Index terms.} Large language models, retrieval-augmented generation, software maintenance, software evolution, context retrieval.
+\end{minipage}
+\vspace{18pt}
+\end{@twocolumnfalse}
+]
+
+\section{Introducción}
+Corregir un defecto, migrar una dependencia o refactorizar un componente implica comprender cómo se relacionan el cambio solicitado, el código existente y sus pruebas. Un fragmento aislado puede mostrar el lugar inmediato del cambio y omitir contratos de funciones, configuraciones o dependencias que determinan si el cambio es válido. Los problemas de resolución de incidencias a nivel de repositorio ilustran esta dificultad al exigir modificaciones coherentes con una base de código y una especificación concreta \cite{jimenez2024}. Los LLM permiten proponer cambios a partir de instrucciones, pero la evidencia que reciben condiciona qué partes del sistema pueden considerar.
+
+La generación aumentada por recuperación (RAG) combina un modelo generativo con información seleccionada de una fuente externa \cite{lewis2020}. En ingeniería de software, esa fuente puede ser el propio repositorio, su documentación, el historial de cambios o una colección de ejemplos técnicos. Esta revisión considera RAG y mecanismos explícitos de recuperación que seleccionan evidencia para el LLM antes o durante la generación. Una herramienta que navega por dependencias y devuelve funciones relevantes puede aportar contexto aunque su artículo no la denomine RAG. La búsqueda por similitud, la navegación estructural y la ejecución de pruebas cumplen funciones distintas. Las primeras seleccionan contexto. La última comprueba un comportamiento y puede aportar retroalimentación cuando su salida vuelve a una etapa posterior.
+
+El problema de investigación es determinar cómo se construye ese contexto, para qué tareas se emplea y qué evidencias respaldan su contribución. Comparar porcentajes sin atender a la unidad de análisis confunde resultados distintos: una incidencia resuelta, un fragmento parecido al de referencia y un comentario aceptado por un revisor responden a criterios diferentes. El objetivo es sintetizar las tareas, los mecanismos de recuperación, los límites y las evaluaciones del corpus seleccionado. Se plantean cuatro preguntas de investigación (PI):
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item ¿Qué tareas de mantenimiento y evolución de software se abordan con LLM y recuperación de contexto?
+\item ¿Qué estrategias y fuentes de información se utilizan para recuperar contexto?
+\item ¿Qué limitaciones y riesgos se documentan en los estudios y en su evaluación?
+\item ¿Con qué conjuntos de datos, métricas y comparadores se evalúan estos sistemas y qué resultados se reportan?
+\end{enumerate}
+
+\section{Trabajos relacionados}
+La revisión de Hou et al. abarca 395 trabajos sobre LLM en ingeniería de software y examina modelos, preparación de datos, técnicas de optimización y tareas a lo largo del ciclo de vida \cite{hou2024}. Zubair et al. se centran en reparación automática de programas y organizan los enfoques, conjuntos de datos, métricas y dificultades de evaluación \cite{zubair2025}. Pratama combina un análisis bibliométrico de la reparación con una síntesis de diseños con recuperación y agentes. Su análisis señala las limitaciones de comparar parches que superan pruebas y la escasez de datos para estimar el costo por reparación correcta \cite{pratama2026}. La Tabla~\ref{tab:relacionados} sitúa el alcance de esta revisión frente a dichos trabajos.
+
+\begin{table}[t]
+\centering\small
+\caption{Revisiones cercanas y alcance de la síntesis.}
+\label{tab:relacionados}
+\begin{tabularx}{\columnwidth}{@{}L{0.25\columnwidth}Y@{}}
+\toprule
+Revisión & Foco de la síntesis \\
+\midrule
+Hou et al. \cite{hou2024} & LLM en el ciclo de vida de software, modelos, datos y tareas. \\
+Zubair et al. \cite{zubair2025} & Reparación automática con LLM, métricas y conjuntos de datos. \\
+Pratama \cite{pratama2026} & Reparación con recuperación y agentes, comparaciones cuantitativas y costos. \\
+Esta revisión & Contextos de mantenimiento y evolución, familias de recuperación y evaluación en 126 estudios. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El aporte de este estudio es relacionar el contexto de aplicación y el mecanismo recuperador con la forma de evaluar. Esta distinción permite examinar la reparación junto con actividades como refactorización, comprensión, documentación y trazabilidad. Dentro de cada actividad, los resultados se interpretan según el benchmark, la línea base y la unidad de medida.
+
+\section{Método}
+\subsection{Diseño y alcance}
+Se realizó una revisión sistemática con síntesis descriptiva de frecuencias y síntesis narrativa de resultados. Se emplearon PRISMA 2020 y PRISMA-S para organizar el reporte de selección y búsqueda \cite{page2021,rethlefsen2021}. SEGRESS orientó el reporte de las decisiones metodológicas propias de las revisiones en ingeniería de software \cite{kitchenham2023}. El Apéndice~\ref{ap:reporte} especifica la cobertura del reporte.
+
+El planteamiento PICO consideró sistemas y repositorios existentes como población, y LLM con recuperación explícita de contexto como intervención. Los comparadores contemplaron soluciones sin recuperación especializada, técnicas alternativas y líneas base declaradas por cada estudio. Los resultados abarcaron la resolución de incidencias, la corrección y calidad del código, la relevancia de la recuperación y la eficiencia. La comparación se interpretó con base en el diseño de cada estudio.
+
+\subsection{Fuentes y estrategia de búsqueda}
+El documento metodológico del equipo conserva estrategias para IEEE Xplore, ACM Digital Library, arXiv y OpenAlex. Las cadenas combinan tres bloques mediante \texttt{AND}. El primero reúne términos para LLM y modelos de código. El segundo comprende RAG, recuperación de contexto y recuperación a nivel de repositorio. El tercero incluye mantenimiento, evolución, reparación, localización de fallos, refactorización, comprensión e incidencias. Dentro de cada bloque se emplean alternativas con \texttt{OR}. El material suplementario reproduce las cadenas documentadas y los campos de búsqueda propuestos para cada fuente.
+
+El intervalo de elegibilidad fue 2022--2026 y se admitieron publicaciones en inglés o español. El registro metodológico describe más de 16\,000 resultados en arXiv y la incorporación de los 200 ordenados como más relevantes. Este recorte limita la cobertura de esa fuente. Los totales en la Tabla~\ref{tab:fuentes} corresponden a registros incorporados a la matriz. Las fechas de ejecución por fuente, los filtros finalmente aplicados y las exportaciones originales no constan de manera verificable en el material disponible.
+
+\begin{table}[t]
+\centering\small
+\caption{Registros y decisiones por fuente.}
+\label{tab:fuentes}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fuente & Registros & Excluidos & Incluidos \\
+\midrule
+IEEE Xplore & 90 & 32 & 58 \\
+ACM Digital Library & 32 & 16 & 16 \\
+arXiv & 200 & 200 & 0 \\
+OpenAlex & 162 & 110 & 52 \\
+\midrule
+Total & 484 & 358 & 126 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Elegibilidad y selección}
+Los criterios documentados incluyen el uso central de LLM, la recuperación de contexto vinculada con artefactos de ingeniería de software, la relación con tareas de mantenimiento o evolución, y una evaluación experimental o empírica con resultados verificables. La matriz registra motivos de exclusión para duplicados o versiones preliminares, enfoques sin LLM o sin recuperación, desarrollo desde cero, dominios ajenos al software, optimización puramente de infraestructura y documentos secundarios o insuficientes. El Apéndice~\ref{ap:criterios} resume los criterios.
+
+La unidad de identificación fue el registro bibliográfico. Para la síntesis se empleó el conjunto definitivo de 126 estudios establecido por el equipo. Los 126 títulos se vincularon entre el cribado, la extracción y la síntesis, y se mantuvieron sus identificadores de estudio. Las 358 decisiones de exclusión incluyen 60 duplicados. Su registro permite cuantificar el motivo, aunque la matriz carece de un desglose verificable que ubique cada exclusión por etapa o separe todos los textos completos buscados y recuperados. Por ello, la Figura~\ref{fig:flujo} representa el flujo observable y la Tabla~\ref{tab:ex} presenta los motivos consignados. El campo de accesibilidad muestra 3 valores afirmativos, 55 negativos y 68 sin registrar dentro del corpus incluido. Estos estados describen la matriz y no permiten inferir por sí solos cuántos textos completos fueron consultados.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{flujo.pdf}
+\caption{Flujo documentado de selección, adaptado de PRISMA 2020. Las exclusiones se agrupan por decisión registrada, sin asignarlas a etapas intermedias.}
+\label{fig:flujo}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Motivos registrados entre los 358 excluidos.}
+\label{tab:ex}
+\begin{tabularx}{\columnwidth}{@{}Yr@{}}
+\toprule
+Motivo & Registros \\
+\midrule
+EC2. Enfoque sin LLM o sin recuperación admisible & 208 \\
+Duplicado & 60 \\
+EC4. Dominio ajeno al software & 33 \\
+EC7. Estudio secundario o datos insuficientes & 22 \\
+EC5. Optimización puramente de infraestructura & 21 \\
+EC3. Desarrollo desde cero & 11 \\
+Resumen no encontrado & 3 \\
+\midrule
+Total & 358 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Extracción y codificación}
+Para la caracterización descriptiva se conservaron el año, el tipo de publicación, el contexto principal y el tipo de evidencia de la hoja de síntesis. Para la codificación técnica se utilizaron los campos de arquitectura y recuperación de la matriz de extracción vinculados por título e identificador. Esta elección evita trasladar desfases observados entre títulos y descripciones técnicas en la hoja de síntesis. El contexto principal conserva las categorías de esa hoja. Representa la etiqueta dominante de una ficha y puede ser más amplio que una tarea, como sucede con seguridad o DevOps.
+
+Se asignaron cuatro familias que pueden coexistir en una misma ficha. La \emph{léxica} selecciona mediante coincidencias textuales, identificadores o métodos como BM25. La \emph{semántica o vectorial} selecciona por similitud de significado o representación vectorial. La \emph{estructural} usa relaciones del programa o su ejecución para seleccionar contexto, como árboles de sintaxis, grafos de llamadas o cobertura. La \emph{híbrida} combina de manera documentada dos criterios de selección. Un grafo usado solo para representar datos, un AST empleado únicamente para fragmentar texto y la mención genérica de RAG fueron insuficientes para asignar una familia estructural o híbrida. Las fichas sin detalle suficiente conforme a estas reglas quedaron sin familia asignada. El suplemento contiene las asignaciones por identificador y las filas de origen.
+
+\subsection{Síntesis y comprobaciones}
+Los conteos generales usan 126 como denominador. Se calculó el cruce de contexto con año y con tipo de evidencia, y el cruce de contexto con familia técnica. Cada estudio aporta una observación por contexto y puede aportar una a cada familia identificada. Como comprobación de sensibilidad, se repitieron los conteos en las 122 fichas clasificadas como empíricas, propuestas evaluadas o combinación de ambas. El análisis principal conserva las 126.
+
+Para ilustrar el desempeño se seleccionaron ejemplos del corpus con una fuente pública localizable y un resultado interpretable en su propio contexto. Se distinguieron contrastes con el mismo modelo, comparaciones entre sistemas completos y resultados descriptivos. Las diferencias se expresan como puntos porcentuales únicamente cuando ambas configuraciones comparten la misma unidad y denominador. La síntesis no estima un efecto combinado. La completitud se valoró como presencia de información en campos de la matriz. Este recuento describe la extracción y no constituye una evaluación formal de riesgo de sesgo. La documentación disponible no acredita selección o extracción doble independiente.
+
+\section{Resultados}
+\subsection{Panorama y tareas (PI1)}
+El corpus contiene un estudio fechado en 2023, 10 en 2024, 38 en 2025 y 77 en 2026. Hay 77 artículos de conferencia (\pct{61,1}) y 49 de revista (\pct{38,9}). Por tipo de evidencia se registraron 47 propuestas evaluadas, 42 estudios empíricos, 33 estudios empíricos con propuesta, tres propuestas sin evaluación y una revisión de literatura (Figura~\ref{fig:panorama}). Estos valores describen el corpus seleccionado. La concentración de 2026 debe leerse a la luz de la cobertura de búsqueda y de las diferencias de indexación por fuente.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{panorama.pdf}
+\caption{Panorama de los 126 estudios incluidos por año registrado, tipo de publicación y tipo de evidencia.}
+\label{fig:panorama}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{contextos.pdf}
+\caption{Contexto principal de aplicación y cruces por año y por tipo de evidencia. PE: propuesta evaluada. E: estudio empírico. E+P: empírico con propuesta. PSE: propuesta sin evaluación. RL: revisión de literatura. El guion representa cero estudios.}
+\label{fig:contextos}
+\end{figure*}
+
+Reparación y depuración fue el contexto con mayor frecuencia (34), seguido de refactorización y evolución (14), asistencia y generación de código (11), seguridad (10), y análisis y calidad del código (10). En conjunto, reparación y refactorización reúnen 48 de los 126 estudios (\pct{38,1}). Los 34 trabajos clasificados en reparación se distribuyen en 3 con año 2024, 9 con 2025 y 22 con 2026. Dentro de ese contexto, 14 son propuestas evaluadas, 11 estudios empíricos y 9 estudios empíricos con propuesta (Figura~\ref{fig:contextos}). Las dos primeras categorías por frecuencia conservan los mismos conteos en el subconjunto descriptivo de 122 fichas.
+
+Los trabajos de reparación abarcan localización de fallos, generación de parches y resolución de incidencias en repositorios. Chen et al. construyeron RepoBugs para estudiar fallos cuya resolución requiere información de otras partes del proyecto \cite{chen2024}. Ma et al. incorporaron navegación del repositorio para resolver incidencias en LingmaAgent \cite{ma2025}. En refactorización y evolución, las tareas incluyen cambios en estructura, migración de API y completado de modelos. El estudio de Tinnes et al. ilustra cómo el historial de cambios de un modelo aporta ejemplos para una evolución posterior \cite{tinnes2025}. Otros trabajos ofrecen evidencia sobre actividades de soporte. RevMate mide la utilidad de comentarios de revisión en organizaciones reales \cite{olewicki2026}, mientras que StackRAG estudia la asistencia al responder preguntas técnicas \cite{abrahamyan2024}.
+
+\subsection{Estrategias y fuentes de contexto (PI2)}
+Se identificó al menos una familia en 87 de 126 fichas (\pct{69,0}). La recuperación semántica o vectorial fue la más frecuente entre las familias documentadas (60 de 126, \pct{47,6}), seguida de la estructural (28, \pct{22,2}), la léxica (22, \pct{17,5}) y la híbrida (21, \pct{16,7}). Treinta y nueve fichas quedaron sin clasificación técnica (\pct{31,0}). La Figura~\ref{fig:rec} muestra el cruce con contexto. En reparación y depuración se registraron 16 fichas con recuperación semántica y 15 con recuperación estructural. En refactorización y evolución se registraron siete fichas semánticas y siete sin familia asignada. En las 122 fichas de la comprobación de sensibilidad se mantuvo el orden de frecuencias (58 semánticas, 28 estructurales, 21 léxicas y 20 híbridas). La frecuencia indica qué mecanismos se describieron con suficiente detalle, con independencia de su eficacia.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{recuperacion.pdf}
+\caption{Contexto de aplicación y familias de recuperación documentadas. Las columnas pueden superponerse. ``Sin asignar'' indica que la ficha no permitió identificar una familia con las reglas de codificación.}
+\label{fig:rec}
+\end{figure*}
+
+En recuperación léxica, los nombres de métodos, identificadores y términos de la incidencia sirven para localizar candidatos. En recuperación semántica, los ejemplos se ordenan por similitud con la consulta o con el fragmento que se debe completar o corregir. En el estudio de WeChat, Yang et al. utilizaron definiciones de identificadores y recuperación por similitud sobre un corpus de 1\,669 repositorios internos. Su evaluación examinó 26 modelos y mostró complementariedad entre recuperación léxica y semántica bajo las condiciones estudiadas \cite{yang2025}.
+
+La recuperación estructural se distingue por el uso de relaciones explícitas para elegir el contexto. En RLCE se extrae información a nivel del repositorio a partir de la estructura del proyecto \cite{chen2024}. LingmaAgent utiliza un grafo para organizar información del repositorio y guiar la exploración \cite{ma2025}. En RAMC los cambios de modelo se representan como grafos y se recuperan ejemplos por similitud. Este caso distingue una representación estructurada de un criterio de recuperación vectorial \cite{tinnes2025}.
+
+Las fuentes incluyen código, definiciones y dependencias del mismo repositorio, historial de cambios, pruebas, documentación y recursos externos. ReDeFix combina una consulta léxica con similitud semántica para recuperar discusiones de Stack Overflow sobre fallos de diseño web \cite{zerin2025}. ReAPR recupera pares históricos de defecto y corrección para aportar ejemplos de reparación \cite{liu2025}. Estas fuentes pueden complementar al repositorio, siempre que la evidencia corresponda al lenguaje, el proyecto y el escenario que se está evaluando.
+
+\subsection{Limitaciones y riesgos (PI3)}
+En la matriz de extracción, 74 fichas contienen información en el campo de limitaciones. En las otras 52 el campo está vacío, carece de detalles o figura como no aplicable. En 102 fichas el campo específico de recuperación está consignado como no aplicable, aunque parte de ellas describe el mecanismo en la arquitectura. Esta dispersión de información explica por qué la codificación de PI2 utiliza ambos campos y por qué una ficha sin familia asignada no demuestra ausencia de recuperación.
+
+Los trabajos examinados ilustran tres límites recurrentes. Primero, la evidencia recuperada pierde utilidad cuando está fuera de contexto o la localización inicial es incorrecta. ReDeFix reportó casos donde la localización incompleta condicionó el resultado y un caso donde la sugerencia recuperada propició una reparación alucinada \cite{zerin2025}. Segundo, la cobertura del corpus recuperable limita la transferencia entre proyectos y lenguajes. ReAPR informa diferencias entre conjuntos de datos con distinta disponibilidad de ejemplos de reparación relacionados \cite{liu2025}. Tercero, las métricas automáticas y la utilidad práctica responden a preguntas distintas. El estudio de WeChat complementa las métricas de similitud con valoración de desarrolladores \cite{yang2025}, y RevMate distingue entre aceptación y utilidad percibida \cite{olewicki2026}.
+
+La reproducibilidad también depende de poder reconstruir el estado del repositorio, el material indexado y la versión del modelo. Si una incidencia posterior o su parche de referencia aparecen en el material recuperable, el resultado puede reflejar exposición a la respuesta. Si cambian de forma conjunta el recuperador, el modelo o el número de intentos, la mejora observada corresponde al sistema completo. Estos factores orientan la interpretación de los resultados, incluso cuando la métrica del benchmark está bien definida.
+
+\subsection{Evaluación y resultados (PI4)}
+El campo de métricas contiene información en 114 fichas y el de conjunto de datos o benchmark en 110. El de resultados contiene información en 121. Se trata de presencia documental en la matriz. La etiqueta ``experimental cuantitativa'' se registra en 73 fichas, ``metodología mixta'' en 25 y ``experimental'' sin enfoque detallado en 17. Estas clasificaciones describen el diseño consignado, con independencia de la calidad del control experimental.
+
+La Tabla~\ref{tab:contrastes} presenta casos interpretables por tarea. Las tasas de resolución de incidencias dependen del benchmark, su variante y su criterio de aceptación. El autocompletado puede evaluarse con similitud textual o estructural y una revisión con aceptación humana. Estas medidas sustentan inferencias sobre sus propias unidades de análisis.
+
+\begin{table*}[t]
+\centering\small
+\caption{Ejemplos de resultados del corpus y alcance de cada comparación.}
+\label{tab:contrastes}
+\begin{tabularx}{\textwidth}{@{}L{0.19\textwidth}L{0.22\textwidth}Y L{0.23\textwidth}@{}}
+\toprule
+Estudio, tarea y recuperación & Entorno y medida & Resultado reportado & Alcance de la comparación \\
+\midrule
+ReDeFix \id{016} \cite{zerin2025}. Reparación de diseño web. Recuperación híbrida &
+43 fallos de diseño adaptable en 13 sitios. Fallos corregidos. &
+26 de 43 con el LLM en \emph{zero-shot} y 38 de 43 con el sistema aumentado. Diferencia de 27,9 puntos porcentuales. &
+Mismo LLM y mismo conjunto de fallos. El resultado está condicionado por el localizador y el tipo de fallo. \\
+\addlinespace
+RLCE \id{018} \cite{chen2024}. Reparación en repositorios. Recuperación estructural &
+RepoBugs, 124 fallos. Tasa de reparación. &
+Con GPT-3.5, el método preliminar reportó \pct{22,58} y la mejor configuración de RLCE, \pct{59,68}. &
+Ambas configuraciones usan un ejemplo. Cambian la selección y composición del contexto. \\
+\addlinespace
+LingmaAgent \id{073} \cite{ma2025}. Resolución de incidencias. Exploración estructural &
+SWE-bench Lite. Incidencias resueltas. &
+\pct{21,33} con LingmaAgent y \pct{18,00} con SWE-agent. &
+Comparación entre sistemas completos. Incluye exploración y planificación. \\
+\addlinespace
+ReAPR \id{101} \cite{liu2025}. Reparación de programas. Recuperación léxica y densa &
+Defects4J 2.0. Errores reparados correctamente. &
+68 con recuperación densa y 59 con BM25 bajo la configuración de CodeLlama 7B reportada. &
+Contraste entre recuperadores. El rendimiento depende del conjunto de ejemplos disponibles. \\
+\addlinespace
+RAMC \id{017} \cite{tinnes2025}. Evolución de modelos. Recuperación vectorial &
+Conjunto industrial. Corrección semántica de completados. &
+\pct{62,30} de completados semánticamente correctos en el entorno industrial. &
+Resultado de una configuración y un conjunto. La corrección semántica difiere de la conformidad de tipos. \\
+\addlinespace
+RevMate \id{036} \cite{olewicki2026}. Revisión de código. Recuperación de código o de comentarios &
+Mozilla y Ubisoft. Comentarios aceptados por revisores. &
+\pct{8,1} y \pct{7,2} de aceptación respectivamente. Otros comentarios se consideraron útiles sin ser aceptados. &
+Evaluación en flujo de trabajo real. Las tasas corresponden a organizaciones distintas. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Los contrastes muestran que recuperar ejemplos o dependencias puede mejorar resultados específicos bajo condiciones definidas. La cifra de LingmaAgent recoge la contribución conjunta del sistema y la de RLCE depende de la configuración reportada. Los resultados de RAMC y RevMate ilustran dimensiones complementarias: la corrección semántica de una modificación y la decisión de un revisor de aceptar una sugerencia. Para comparar recuperadores, los casos con un mismo modelo y conjunto de evaluación dan una base más clara que comparar los mejores resultados de artículos distintos.
+
+\section{Discusión}
+\subsection{Interpretación de la evidencia}
+El patrón más visible es la concentración del corpus en reparación y depuración junto con diversidad de mecanismos de recuperación. Las dos familias más frecuentes en ese contexto ofrecen modos de seleccionar información complementarios. La similitud permite recuperar ejemplos relacionados, incluso si usan identificadores distintos. Los enlaces del repositorio permiten localizar dependencias aunque su texto sea poco similar a la consulta. La elección debe corresponder al obstáculo observado: obtener ejemplos análogos, encontrar una definición exacta o reconstruir relaciones entre componentes.
+
+En refactorización y evolución, la utilidad de una sugerencia depende de que la modificación preserve las propiedades requeridas. Una transformación puede compilar y alterar un comportamiento esperado. Por ello, conviene distinguir validación sintáctica, pruebas de regresión y equivalencia funcional. La evolución de modelos de software añade criterios propios, como conformidad estructural y semántica. En el extremo de asistencia técnica, una respuesta puede ser informativa aunque no origine un cambio que pueda evaluarse con pruebas. Estas diferencias justifican una síntesis por tarea y evitan tratar las frecuencias como estimaciones de efecto.
+
+Los entornos industriales aportan evidencia sobre restricciones ausentes de muchos benchmarks públicos. WeChat permite observar diferencias de recuperación en código propietario, mientras que RevMate mide aceptación en equipos reales. Su valor es contextual. Los resultados pueden variar con el lenguaje, el tipo de repositorio, el acceso a documentación y el flujo de aprobación, y requieren replicación en otros escenarios.
+
+\subsection{Implicaciones para la evaluación}
+Una comparación que busca atribuir efectos al recuperador puede mantener constantes el LLM, la versión del repositorio, las pruebas y el número de intentos, y variar el acceso al contexto. Una línea base sin recuperación, otra léxica y otra estructural o semántica permiten examinar si la mejora depende del método de búsqueda o de la simple disponibilidad de más información. Cuando el sistema usa etapas híbridas, las ablaciones de cada componente distinguen el aporte del recuperador del reranking y la generación.
+
+Para sostener conclusiones sobre aplicabilidad conviene reportar por separado la calidad del contexto, el éxito del cambio, las regresiones, el costo y la revisión humana. Una tasa de pruebas superadas informa sobre el oráculo definido. La evaluación independiente o el seguimiento de regresiones pueden aportar evidencia adicional sobre corrección. Versionar el corpus recuperable y excluir material posterior al estado evaluado mejora la interpretación de los resultados en repositorios con historial.
+
+\subsection{Amenazas a la validez de la revisión}
+La cobertura depende de cuatro fuentes y de la selección de los 200 registros más relevantes de arXiv. El recorte puede omitir métodos menos visibles y limita cualquier inferencia sobre el volumen global de publicaciones. La matriz conserva una decisión final por registro, pero carece del detalle necesario para reconstruir todos los recuentos por etapa y la secuencia de recuperación de textos completos. Tampoco se dispuso de un registro verificable de búsqueda por fecha y fuente.
+
+En validez de constructo, los contextos de la matriz combinan tareas y ámbitos de aplicación. Por ejemplo, seguridad y DevOps agrupan trabajos con posibles tareas diferentes. La taxonomía técnica corresponde a mecanismos documentados en fichas y admite solapamiento. La inspección de arquitectura y recuperación reduce errores por etiquetas genéricas, pero la falta de extracción doble y de una medida de acuerdo limita la reproducibilidad de la codificación.
+
+El corpus definitivo conserva tres propuestas etiquetadas como no evaluadas y una ficha clasificada como revisión, aunque los criterios documentados priorizan estudios primarios con evaluación. La síntesis describe esa composición y distingue los ejemplos empíricos usados para discutir eficacia. La comprobación en 122 fichas con categorías empíricas o evaluadas produjo el mismo orden en las familias técnicas. Persisten limitaciones de comparabilidad, reporte selectivo y generalización a otros lenguajes y repositorios. El estudio carece de una evaluación formal de riesgo de sesgo, sesgo de publicación y certeza global de la evidencia.
+
+\begin{table*}[t]
+\centering\small
+\caption{Respuestas a las preguntas de investigación.}
+\label{tab:pi}
+\begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}Y L{0.33\textwidth}@{}}
+\toprule
+Pregunta & Respuesta & Evidencia \\
+\midrule
+PI1. Tareas & Reparación y depuración lidera los contextos. También se documentan refactorización, comprensión, documentación, trazabilidad y revisión. &
+34 de 126 en reparación y depuración y 14 de 126 en refactorización y evolución (Fig.~\ref{fig:contextos}). \\
+PI2. Recuperación & La recuperación combina señales textuales, similitud, estructura y enfoques híbridos sobre fuentes internas y externas. &
+60 fichas semánticas, 28 estructurales, 22 léxicas y 21 híbridas. Categorías superpuestas (Fig.~\ref{fig:rec}). \\
+PI3. Limitaciones & La localización inicial, la pertinencia de los ejemplos, la cobertura de pruebas y la trazabilidad condicionan la interpretación. &
+74 fichas con limitaciones registradas. Casos documentados en ReDeFix, WeChat y RevMate. \\
+PI4. Evaluación & Las mejoras se interpretan por tarea, comparador y criterio de éxito. Los resultados ilustran reparación, evolución y utilidad en el flujo de trabajo. &
+114 fichas con métricas y 110 con datos de evaluación. Contrastes reportados en la Tabla~\ref{tab:contrastes}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Conclusiones}
+La revisión sintetizó 126 estudios seleccionados de 484 registros. Reparación y depuración fue el contexto más frecuente. Entre las estrategias documentadas prevaleció la recuperación semántica o vectorial, mientras que la recuperación estructural también tuvo presencia destacada en reparación. Los estudios analizados muestran que recuperar evidencia puede mejorar resultados concretos, como la corrección de fallos de diseño web o la identificación del contexto para reparar un programa. La Tabla~\ref{tab:pi} vincula las cuatro preguntas con los resultados que las sustentan.
+
+La principal brecha es la atribución del efecto de la recuperación en condiciones comparables. Las mejoras publicadas se obtienen con tareas, presupuestos, modelos y criterios de éxito distintos. Una evaluación más informativa preservaría el mismo escenario al variar el mecanismo recuperador y publicaría el corpus indexado, los artefactos de evaluación, las pruebas superadas y una medida de corrección o utilidad. Este diseño permitiría determinar cuándo un recuperador agrega valor al mantenimiento y qué parte de ese valor se conserva en otros proyectos.
+
+\heading{Disponibilidad de datos.}
+El suplemento del manuscrito incluye el catálogo de los 126 estudios, las decisiones registradas para los 484 registros, las cadenas documentadas, las etiquetas por estudio y los programas para reproducir los recuentos y las figuras. La \href{https://docs.google.com/spreadsheets/d/1MujWTOGYJGM0f0hAQaUJsE9zlCNbYcQ5dofeS-j2wYk/edit}{matriz del equipo} contiene las fichas de procedencia.
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Criterios documentados}
+\label{ap:criterios}
+\heading{Inclusión.}
+IC1, periodo 2022--2026. IC2, LLM o modelo fundacional de código. IC3, RAG o recuperación explícita. IC4, actividad de mantenimiento o evolución. IC5, tarea concreta de soporte. IC6, recuperación sobre artefactos de ingeniería de software. IC7, técnicas de recuperación contextual. IC8, contribución técnica o empírica. IC9, evaluación empírica o experimental. IC10, métricas técnicas. IC11, identificación del modelo y recuperador. IC12, detalle metodológico suficiente. IC13, inglés o español. IC14, tipo de publicación admitido. IC15, disponibilidad del texto completo.
+
+\heading{Exclusión.}
+EC1, duplicados o versiones preliminares cuando existe versión publicada. EC2, enfoque sin LLM o sin recuperación explícita. EC3, generación desde cero sin relación con sistemas existentes. EC4, RAG en dominios ajenos al software. EC5, optimización puramente de infraestructura. EC6, literatura gris o formatos no evaluables. EC7, estudios secundarios o información metodológica y experimental insuficiente.
+
+\section{Alcance del reporte PRISMA}
+\label{ap:reporte}
+\heading{1--5. Identificación, objetivos y elegibilidad} Título, resumen, introducción, método y Apéndice A.
+
+\heading{6--7. Fuentes y estrategias} Fuentes, cadenas y volumen documentados. Fechas por fuente y filtros ejecutados sin respaldo verificable.
+
+\heading{8--10. Selección y extracción} Se informa el registro de decisiones y los campos de extracción. Revisores por etapa y acuerdo sin documentar.
+
+\heading{11--15. Evaluación y síntesis} Síntesis descriptiva y narrativa. Sin evaluación formal de riesgo de sesgo, sesgo de reporte o certeza. Sin efecto combinado.
+
+\heading{16--20. Resultados} Flujo observado, motivos de exclusión, características y síntesis. Desglose de textos completos por etapa no disponible.
+
+\heading{21--23. Sesgos, certeza y discusión} Discusión de comparabilidad, amenazas a la validez e implicaciones. Sin calificación global de certeza.
+
+\heading{24--27. Otra información} Documento metodológico y datos descritos. Registro externo, financiamiento y conflictos de interés sin información confirmada.
+
+
+{\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+}
+\end{document}

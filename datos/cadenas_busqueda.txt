@@ -1,0 +1,26 @@
+Estrategias documentadas por el equipo para la revisión LLM y RAG en mantenimiento de software
+Las expresiones conservan la sintaxis registrada en el documento metodológico. El registro no acredita fechas por fuente ni todos los filtros ejecutados.
+
+CADENA DE BÚSQUEDA:
+
+Bloque 1: Sistema base:
+("large language model*" OR "LLM*" OR "code language model*" OR "foundation model*" OR "generative AI" OR "GPT" OR "CodeLlama" OR "StarCoder")
+
+Bloque 2: Recuperación de contexto:
+("retrieval-augmented generation" OR "retrieval augmented generation" OR "RAG" OR "context retrieval" OR "code retrieval" OR "repository-level" OR "repo-level" OR "knowledge retrieval")
+
+Bloque 3: Mantenimiento y evolución:
+("software maintenance" OR "software evolution" OR "bug fix*" OR "program repair" OR "APR" OR "fault localization" OR "code refactoring" OR "legacy code" OR "code comprehension" OR "technical debt" OR "issue resolution" OR "software engineering")
+
+POR BASE DE DATOS:
+IEEE Xplore (Advanced Search > Command Search):
+("All Metadata":"large language model*" OR "All Metadata":"LLM*" OR "All Metadata":"code language model*" OR "All Metadata":"foundation model*" OR "All Metadata":"generative AI") AND ("All Metadata":"retrieval-augmented generation" OR "All Metadata":"retrieval augmented generation" OR "All Metadata":"RAG" OR "All Metadata":"context retrieval" OR "All Metadata":"code retrieval" OR "All Metadata":"repository-level") AND ("All Metadata":"software maintenance" OR "All Metadata":"software evolution" OR "All Metadata":"bug fix*" OR "All Metadata":"program repair" OR "All Metadata":"fault localization" OR "All Metadata":"refactoring" OR "All Metadata":"legacy code" OR "All Metadata":"code comprehension" OR "All Metadata":"issue resolution")
+
+ACM Digital Library (Advanced Search > Title o Abstract):
+Abstract:("large language model*" OR "LLM*" OR "code language model*" OR "foundation model*" OR "generative AI") AND Abstract:("retrieval-augmented generation" OR "retrieval augmented generation" OR "RAG" OR "context retrieval" OR "code retrieval" OR "repository-level" OR "repo-level") AND Abstract:("software maintenance" OR "software evolution" OR "bug fix*" OR "program repair" OR "APR" OR "fault localization" OR "code refactoring" OR "legacy code" OR "code comprehension" OR "technical debt" OR "issue resolution")
+
+arXiv (Advanced Search > All fields (o Abstract) y filtra por Computer Science (cs)):
+("large language model" OR "LLM" OR "code language model" OR "foundation model" OR "generative AI") AND ("retrieval-augmented generation" OR "retrieval augmented generation" OR "RAG" OR "context retrieval" OR "code retrieval" OR "repository-level") AND ("software maintenance" OR "software evolution" OR "bug fix" OR "program repair" OR "fault localization" OR "refactoring" OR "legacy code" OR "code comprehension" OR "issue resolution")
+
+OpenAlex (Title & Abstract, y En el panel izquierdo de filtros, asegúrate de marcar Type: Article o Conference Paper si deseas excluir preprints que ya hayas capturado en arXiv):
+("large language model" OR "LLM" OR "code language model" OR "foundation model" OR "generative AI") AND ("retrieval-augmented generation" OR "retrieval augmented generation" OR "RAG" OR "context retrieval" OR "code retrieval" OR "repository-level") AND ("software maintenance" OR "software evolution" OR "bug fix" OR "program repair" OR "fault localization" OR "refactoring" OR "legacy code" OR "code comprehension" OR "issue resolution")
