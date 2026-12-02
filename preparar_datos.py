@@ -10,6 +10,8 @@ import unicodedata
 
 from openpyxl import load_workbook
 
+from revision_complementaria import apply_review, review_counts
+
 DATA = Path(__file__).resolve().parent / "datos"
 FAMILIES = ("lexica", "semantica", "estructural", "hibrida")
 MAIN = ("Incluido histórico", "Verificado en fuente primaria")
@@ -301,6 +303,7 @@ def main(workbook):
             "motivo": "Duplicado" if reason.casefold().startswith("duplicad") else reason,
             "id_incluido": lookup.get(key(row[3]), "") if row[16] == "Incluido" else "",
         })
+    additional_review = apply_review(DATA, studies, report)
     write_csv("estudios.csv", studies)
     write_csv("decisiones.csv", decisions)
     write_csv("evaluacion_reporte.csv", report)
@@ -319,8 +322,14 @@ def main(workbook):
             "tres_bloques": sum(all(re.search(p, key(s["titulo"])) for p in rx) for s in scope),
             "ampliada": sum(all(re.search(p, key(s["titulo"])) for p in wide) for s in scope),
         }
+    search_path = DATA / "busqueda_adicional.csv"
+    search_counts = Counter(row["estado"] for row in load_csv(search_path.name)) if search_path.exists() else Counter()
+    new_states = review_counts(additional_review)
+    if search_counts and search_counts["Incluido"] != new_states["Búsqueda adicional"].get(MAIN[1], 0):
+        raise ValueError("El registro de búsqueda y los dictámenes adicionales deben conciliar")
     summary = {
         "n_matriz": len(studies), "estados": now, "n_principal": len(main_studies),
+        "revision_complementaria": new_states, "busqueda_adicional": search_counts,
         "n_cribado": len(decisions),
         "cribado": dict(Counter(row["decision"] for row in decisions)),
         "duplicados_registrados": sum(row["motivo"] == "Duplicado" for row in decisions),

@@ -24,3 +24,117 @@ arXiv (Advanced Search > All fields (o Abstract) y filtra por Computer Science (
 
 OpenAlex (Title & Abstract, y En el panel izquierdo de filtros, asegúrate de marcar Type: Article o Conference Paper si deseas excluir preprints que ya hayas capturado en arXiv):
 ("large language model" OR "LLM" OR "code language model" OR "foundation model" OR "generative AI") AND ("retrieval-augmented generation" OR "retrieval augmented generation" OR "RAG" OR "context retrieval" OR "code retrieval" OR "repository-level") AND ("software maintenance" OR "software evolution" OR "bug fix" OR "program repair" OR "fault localization" OR "refactoring" OR "legacy code" OR "code comprehension" OR "issue resolution")
+
+AMPLIACIÓN DEL 2 DE DICIEMBRE DE 2026
+
+Se consultó el índice OpenAlex por pertinencia. Las dos tandas usaron un filtro de publicación del 1 de enero de 2022 al 2 de diciembre de 2026 y un máximo de 80 o 70 resultados por consulta, respectivamente. Se rastrearon además listas de referencias de artículos de partida, con OpenAlex o Semantic Scholar. Cuando OpenAlex no ofreció texto completo se buscaron versiones en los editores, actas, archivos abiertos y sitios institucionales. Se registró el texto consultado y se prefirió el identificador de la edición publicada al citar.
+
+Se eliminaron coincidencias con el catálogo por título normalizado, DOI o arXiv. Se priorizaron títulos pertinentes al software y resúmenes con señales de modelos de lenguaje, recuperación, tareas y evaluación. Se verificó la elegibilidad en los documentos consultados antes de incorporarlos. Se cerró la fase en 322 estudios incluidos. El CSV busqueda_adicional vincula candidatos priorizados y consultas e identifica quienes quedaron fuera del corpus al corte. La lista priorizada es un subconjunto de los resultados recuperados y no representa todos los resultados de cada fuente.
+
+Consultas ejecutadas y número de registros devueltos en cada ejecución. En las consultas con cero registros no se obtuvo una respuesta utilizable.
+
+80 large language model retrieval augmented generation software maintenance bug fixing program repair
+80 retrieval augmented large language model code completion repository cross file code context
+80 repository level code context retrieval generation large language model code editing
+80 LLM repository exploration context automated software issue resolution patch SWE-bench
+80 large language model graph AST search repository software bug localization
+80 retrieval augmented generation large language model commit message generation pull request
+80 retrieval augmented generation LLM code review review comments code changes
+0 retrieval augmented generation LLM software maintenance code summarization documentation
+80 retrieval augmented generation software testing LLM test generation repository
+80 retrieval augmented generation software bug reproduction LLM issue test generation
+80 retrieval augmented generation large language model legacy code migration modernization translation
+80 LLM code search retrieval generation source code technical question answering repository
+80 retrieval augmented generation large language model requirements traceability software bug triage
+80 LLM code repair retrieving similar patches repository automated program repair
+80 retrieval augmented software engineering large language model repository build configuration dependency update
+80 LLM RAG log analysis software incident root cause diagnosis microservices troubleshooting
+80 retrieval augmented large language models refactoring software smell technical debt
+80 retrieval augmented generation LLM Java unit test context project level
+0 software engineering SWE-bench localization search tool repository graph large language model
+80 cross repository context retrieval software maintenance large language model code
+80 large language model repository API migration retrieval augmented generation code translation
+80 large language model retrieval context repository semantic lexical graph code generation
+80 LLM retrieval augmented security vulnerability repair detection code repository program analysis
+80 program repair retrieval augmented generation large language model compiler feedback fix
+80 LLM repository level coding maintenance documentation repository navigation context search
+70 "repository-level" "code completion"
+70 "repository-level" "code generation" retrieval
+70 "repository-level" "issue resolution" localization
+70 "repository-level" "code repair" agents
+70 "repository-level" "code understanding" LLM
+0 "repository-level" "test generation"
+0 "repository-level" "code translation" LLM
+0 "code completion" "cross-file"
+0 "program repair" "retrieval-augmented"
+70 "program repair" "context retrieval"
+70 "automated program repair" LLM fault localization
+0 "bug localization" "large language models"
+70 "bug reproduction" "large language models" code
+0 "issue resolution" "retrieval-augmented"
+70 "code review" "retrieval-augmented"
+0 "code review comment" retrieval generation LLM
+0 "code summarization" "retrieval-augmented"
+70 "commit message generation" code retrieval
+70 "source code documentation" "retrieval-augmented"
+70 "repository level" question answering
+70 "code migration" "retrieval augmented"
+70 "code refactoring" "retrieval augmented"
+70 "unit test generation" "retrieval augmented"
+70 "software testing" "retrieval augmented"
+70 "software maintenance" "retrieval augmented"
+70 "software engineering" "retrieval augmented" code
+70 "bug report" "retrieval augmented"
+70 "fault localization" "retrieval augmented"
+70 "root cause analysis" "retrieval augmented" software log
+70 "log parsing" "retrieval augmented"
+70 "microservice" root cause "language model" retrieval
+0 "developer support" "retrieval augmented"
+0 "requirements traceability" "large language model" retrieval
+0 "technical debt" "large language model" refactoring context
+0 "test case generation" "retrieval augmented"
+70 "smart contract" "retrieval augmented" repair
+0 "vulnerability detection" "retrieval augmented" source code
+0 "software vulnerability repair" large language model
+0 "code translation" "retrieval augmented"
+0 "code repair" "similar" "language model"
+70 "program repair" "GPT" "context" examples
+70 "code repair" "BM25" large language model
+70 "bug fixing" "code context" "LLM"
+0 "source code" "few-shot" "nearest neighbor" repair
+70 "code retrieval" "in-context learning" software
+70 "source code" "in-context learning" test assertion retrieval
+0 "SWE-bench" "context" localization agents
+0 "SWE-bench" "graph" issue resolution
+70 "SWE-bench" "retrieval" bug
+70 "SWE-bench" "repository" search tool
+70 "software issues" "tool" repository search language model
+0 "CWE" "code knowledge graph" LLM defensive vulnerability detection
+70 "code comprehension" "code graph" repository large language model
+70 "code recommendation" "retrieval augmented" repository
+70 "API migration" "large language model" code dependencies
+0 "code documentation" "context retrieval"
+0 "continuous integration" "retrieval" LLM repair build
+0 "build repair" "large language model" dependencies retrieval
+70 "terraform" "retrieval augmented" software repair
+36 "issue triage" "retrieval augmented" software
+70 "log analysis" "retrieval augmented" software anomaly
+70 "stack overflow" "retrieval augmented" programming question
+70 "repository level" "software maintenance" large language models
+70 "repository level" "software evolution" language model
+126 Referencias de arXiv:2510.04905
+260 Referencias de arXiv:2512.22256
+44 Referencias de arXiv:2406.07003
+31 Referencias de arXiv:2503.09089
+41 Referencias de arXiv:2403.10059
+39 Referencias de arXiv:2410.14684
+76 Referencias de arXiv:2309.06057
+42 Referencias de arXiv:2503.22424
+23 Referencias de arXiv:2511.00678
+65 Referencias de arXiv:2409.15204
+43 Referencias de arXiv:2603.01048
+58 Referencias de arXiv:2507.10103
+43 Referencias de arXiv:2306.03091
+42 Referencias de arXiv:2305.12080
+76 Referencias de arXiv:2407.01489
+7 Referencias de arXiv:2408.12392

@@ -12,6 +12,7 @@ from matplotlib.patches import FancyBboxPatch
 import numpy as np
 import pandas as pd
 
+from bibliografia import escape, generate as generate_bibliography, study_url
 from preparar_datos import HISTORICAL_REVIEW, MAIN, RUBRIC, TASKS
 
 ROOT = Path(__file__).resolve().parent
@@ -78,39 +79,57 @@ def heat(ax, values, title="", row_labels=None):
 
 
 def flow(s):
-    states=s["estados"]
-    historical=s["cribado"]["Incluido"]
-    new=s["n_matriz"]-historical
-    fig,axes=plt.subplots(1,2,figsize=(10,3.45))
+    states = s["estados"]
+    reviewed = s["revision_complementaria"]["Matriz previa"]
+    searched = s["busqueda_adicional"]
+    legacy_included = s["cribado"]["Incluido"]
+    new_included = searched.get("Incluido", 0)
+    prior_complement = states[MAIN[1]] - reviewed.get(MAIN[1], 0) - new_included
+    prior_matrix = s["n_matriz"] - new_included
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.55))
     for ax in axes:
         ax.axis("off")
-        ax.set(xlim=(0,1),ylim=(0,1))
+        ax.set(xlim=(0, 1), ylim=(0, 1))
 
-    def box(ax,x,y,w,h,text,sub,col):
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=.012",edgecolor=col,facecolor="white"))
-        ax.text(x+w/2,y+h*.63,text,ha="center",va="center",fontsize=10.5,weight="bold",color=col)
-        ax.text(x+w/2,y+h*.27,sub,ha="center",va="center",fontsize=8.2)
-    def split(ax):
-        ax.plot([.5,.5],[.62,.70],color=GRAY,lw=1)
-        ax.plot([.26,.74],[.62,.62],color=GRAY,lw=1)
-        for x in [.26,.74]:
-            ax.annotate("",xy=(x,.53),xytext=(x,.62),arrowprops={"arrowstyle":"->","color":GRAY})
-    a,b=axes
-    a.set_title("Matriz de cribado original",weight="bold")
-    b.set_title("Identificación complementaria",weight="bold")
-    box(a,.07,.70,.86,.22,f"{s['n_cribado']} registros identificados","Fuentes y motivos en el cribado original",NAVY)
-    split(a)
-    box(a,.025,.29,.445,.23,f"{s['cribado']['Excluido']} exclusiones",f"{s['duplicados_registrados']} duplicados registrados",GOLD)
-    box(a,.530,.29,.445,.23,f"{historical} inclusiones","Decisión del cribado original",TEAL)
-    a.text(.5,.14,f"{states[MAIN[0]]} retenidos tras revisión · {states.get(HISTORICAL_REVIEW,0)} excluidos",ha="center",fontsize=8.4,color=NAVY)
-    a.text(.5,.055,"Evaluación de textos completos sin desglose histórico",ha="center",fontsize=8.4,color=GRAY)
-    box(b,.07,.70,.86,.22,f"{new} fichas adicionales","Total de resultados de búsqueda no documentado",NAVY)
-    split(b)
-    box(b,.025,.29,.445,.23,f"{states[MAIN[1]]} verificados","Texto completo comprobado",TEAL)
-    remaining=new-states[MAIN[1]]
-    box(b,.530,.29,.445,.23,f"{remaining} candidatos","Sin dictamen o excluidos",GOLD)
-    b.text(.5,.11,f"{states.get('Preseleccionado',0)} preselecciones · {states.get('Pendiente',0)} pendientes · {states.get('Excluido',0)} excluidos",ha="center",fontsize=8.4,color=GRAY)
-    pdf(fig,"flujo")
+    def box(ax, y, title, detail, color):
+        patch = FancyBboxPatch((.03, y), .94, .21, boxstyle="round,pad=.01",
+                               edgecolor=color, facecolor="white")
+        ax.add_patch(patch)
+        ax.text(.5, y + .145, title, ha="center", va="center", fontsize=11, weight="bold", color=color)
+        ax.text(.5, y + .063, detail, ha="center", va="center", fontsize=9, linespacing=1.1)
+
+    def arrow(ax, y):
+        ax.annotate("", xy=(.5, y - .076), xytext=(.5, y),
+                    arrowprops={"arrowstyle": "-|>", "color": GRAY})
+
+    a, b, c = axes
+    a.set_title("Cribado original", weight="bold")
+    box(a, .72, f"{s['n_cribado']} registros", f"{s['cribado']['Excluido']} exclusiones\n{s['duplicados_registrados']} duplicados entre ellas", NAVY)
+    arrow(a, .72)
+    box(a, .42, f"{legacy_included} inclusiones originales", f"{states.get(HISTORICAL_REVIEW, 0)} descartadas tras revisión", GOLD)
+    arrow(a, .42)
+    box(a, .12, f"{states[MAIN[0]]} retenidos", "Base histórica en la síntesis", TEAL)
+
+    b.set_title("Ampliación de la matriz previa", weight="bold")
+    box(b, .72, f"{prior_matrix - legacy_included} fichas complementarias",
+        f"{prior_complement} incluidos antes de este corte\n{states['Excluido'] - reviewed.get('Excluido', 0)} exclusiones previas", NAVY)
+    arrow(b, .72)
+    box(b, .42, f"{sum(reviewed.values())} fichas revisadas",
+        f"{reviewed.get('Excluido', 0)} excluidas · {reviewed.get('Pendiente de texto completo', 0)} por resolver", GOLD)
+    arrow(b, .42)
+    box(b, .12, f"{reviewed.get(MAIN[1], 0)} incorporaciones", "Verificadas en texto completo", TEAL)
+
+    c.set_title("Búsqueda adicional", weight="bold")
+    identified = sum(searched.values())
+    box(c, .72, f"{identified} candidatos priorizados", "OpenAlex y rastreo de citas", NAVY)
+    arrow(c, .72)
+    box(c, .42, f"{identified - new_included} fuera del corpus al corte",
+        "Reservas y candidatos sin dictamen", GOLD)
+    arrow(c, .42)
+    box(c, .12, f"{new_included} incorporaciones", "Verificadas en texto completo", TEAL)
+    fig.text(.5, .035, f"Síntesis final: {s['n_principal']} estudios incluidos", ha="center",
+             fontsize=12, fontweight="bold", color=TEAL)
+    pdf(fig, "flujo")
 
 
 def overview(main):
@@ -239,11 +258,20 @@ def main():
     }
     (DATA/"recuentos.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n")
     state=s["estados"]
+    review=s["revision_complementaria"]["Matriz previa"]
+    search=s["busqueda_adicional"]
     vars={
         "nMatriz":s["n_matriz"],"nRegistros":s["n_cribado"],"nPrincipal":n,
+        "nMatrizFuente":s["n_matriz"]-search.get("Incluido",0),
+        "nSegundaRevision":sum(review.values()),"nIncorporadoMatriz":review.get(MAIN[1],0),
+        "nExcluidoMatriz":review.get("Excluido",0),"nNuevoBusqueda":search.get("Incluido",0),
+        "nCandidatosBusqueda":sum(search.values()),
+        "nReservaBusqueda":search.get("Candidato fuera del corte",0),
+        "nSinDictamenBusqueda":search.get("Sin decisión de elegibilidad en este corte",0),
+        "nPrevioVerificado":state[MAIN[1]]-review.get(MAIN[1],0)-search.get("Incluido",0),
         "nHistorico":state[MAIN[0]],"nVerificado":state[MAIN[1]],"nAmpliacion":s["n_matriz"]-s["cribado"]["Incluido"],
         "nBaseHistorica":s["cribado"]["Incluido"],"nRevisionH":state.get(HISTORICAL_REVIEW,0),
-        "nPreseleccion":state["Preseleccionado"],"nPendiente":state["Pendiente"],"nIndicio":state.get("Indicio de no elegibilidad",0),
+        "nPreseleccion":state.get("Preseleccionado",0),"nPendiente":state.get("Pendiente",0)+state.get("Pendiente de texto completo",0),"nIndicio":state.get("Indicio de no elegibilidad",0),
         "nExcluidoNuevo":state["Excluido"],"nExcluidoHistorico":s["cribado"]["Excluido"],"nDuplicados":s["duplicados_registrados"],
         "nReparacion":stats["tareas"].get("Reparación",0),"nAutocompletado":stats["tareas"].get("Autocompletado",0),
         "nSemantica":stats["familias"]["semantica"],"nEstructural":stats["familias"]["estructural"],"nLexica":stats["familias"]["lexica"],
@@ -258,6 +286,7 @@ def main():
         "nPreprint":stats["formatos"].get("preprint",0), "nAnioActual":stats["anios"].get(str(max(pool["anio"])),0),
         "anioActual":max(pool["anio"]), "nRefactor":stats["tareas"].get("Refactorización y migración",0),
         "nTareaND":stats["tareas"].get("Otros / indeterminado",0),
+        "nSeguridad":stats["tareas"].get("Seguridad defensiva",0),
         "nComparadorExp":stats["rubrica"]["Comparador"]["2"], "nComparadorPar":stats["rubrica"]["Comparador"]["1"],
         "nComparadorND":stats["rubrica"]["Comparador"]["0"], "nBenchmarkExp":stats["rubrica"]["Benchmark"]["2"],
         "nArtefactosExp":stats["rubrica"]["Artefactos"]["2"], "nArtefactosPar":stats["rubrica"]["Artefactos"]["1"],
@@ -275,15 +304,15 @@ def main():
         latex(f"{r.comparador} {fmt(r.valor_base)} → {r.intervencion} {fmt(r.valor_intervencion)}")+r"\,\%",
         latex(f"{r.condicion}. {r.localizador}.")
     ) for r in contrasts.itertuples()).replace("→",r"$\rightarrow$"))
+    citation_keys = generate_bibliography(ROOT, pool)
     catalog_lines=[]
     for row in pool.sort_values("id").itertuples():
-        url=(f"https://doi.org/{row.identificador_edicion}" if row.identificador_edicion.startswith("10.")
-             else row.url_texto or row.url_matriz)
+        url=study_url(row)
         escaped_url=url.replace("%", r"\%").replace("#", r"\#")
         code=rf"\texttt{{{row.id}}}"
         link=rf"\href{{{escaped_url}}}{{{code}}}" if url.startswith(("https://","http://")) else code
-        title=latex(row.titulo)
-        catalog_lines.append(rf"\item {link}. {title} ({row.anio})."+"\n")
+        title=escape(row.titulo)
+        catalog_lines.append(rf"\item {link}. {title} ({row.anio}) \cite{{{citation_keys[row.id]}}}."+"\n")
     (DATA/"catalogo.tex").write_text("".join(catalog_lines),encoding="utf-8")
     resolutions=pd.read_csv(DATA/"resoluciones_elegibilidad.csv",keep_default_na=False)
     headings=[]

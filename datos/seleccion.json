@@ -1,14 +1,28 @@
 {
-  "n_matriz": 294,
+  "n_matriz": 382,
   "estados": {
     "Incluido histórico": 122,
     "Excluido tras revisión histórica": 4,
-    "Preseleccionado": 27,
-    "Verificado en fuente primaria": 25,
-    "Pendiente": 112,
-    "Excluido": 4
+    "Verificado en fuente primaria": 200,
+    "Pendiente de texto completo": 9,
+    "Excluido": 47
   },
-  "n_principal": 147,
+  "n_principal": 322,
+  "revision_complementaria": {
+    "Matriz previa": {
+      "Verificado en fuente primaria": 87,
+      "Pendiente de texto completo": 9,
+      "Excluido": 43
+    },
+    "Búsqueda adicional": {
+      "Verificado en fuente primaria": 88
+    }
+  },
+  "busqueda_adicional": {
+    "Sin decisión de elegibilidad en este corte": 222,
+    "Incluido": 88,
+    "Candidato fuera del corte": 12
+  },
   "n_cribado": 484,
   "cribado": {
     "Incluido": 126,
@@ -36,7 +50,9 @@
     "arXiv": 117,
     "AAAI": 1,
     "www.ndss-symposium.org": 2,
-    "neurips.cc": 1
+    "neurips.cc": 1,
+    "OpenAlex": 76,
+    "OpenAlex y rastreo de citas": 12
   },
   "prueba_lexica_titulo": {
     "historicos": {
@@ -45,9 +61,9 @@
       "ampliada": 14
     },
     "verificados": {
-      "n": 25,
-      "tres_bloques": 0,
-      "ampliada": 9
+      "n": 200,
+      "tres_bloques": 2,
+      "ampliada": 37
     }
   }
 }
