@@ -1,0 +1,7 @@
+id,clave,caso,tarea,benchmark,metrica,comparador,intervencion,valor_base,valor_intervencion,unidad,condicion,fuente,localizador
+ART-016,zerin2025,ReDeFix,Diseño adaptable,43 fallos en 13 sitios,Fallos resueltos,Zero-shot,ReDeFix,60.4,88.3,porcentaje,Mismo modelo y fallos; comparación con contexto añadido,https://arxiv.org/html/2511.00678v1,Tabla I
+ART-018,chen2024,RLCE,Reparación,RepoBugs,Reparación correcta,Método preliminar,RLCE,22.58,59.68,porcentaje,Mismo GPT-3.5; selecciona y compone contexto,https://arxiv.org/html/2403.00448v1,Tablas 2 y 3
+ART-073,ma2025,LingmaAgent,Resolución de incidencias,SWE-bench Lite,Incidencias resueltas,SWE-agent,LingmaAgent,18.00,21.33,porcentaje,Comparación de sistemas completos,https://openreview.net/pdf/000ba88bb71a0ef2ce543e6e18fa2aade1d5078f.pdf,Tabla 1 de la versión abierta
+ART-101,liu2025,ReAPR,Reparación,Defects4J 2.0,Errores corregidos,BM25,DPR,59,68,conteo,Mismo CodeLlama 7B y configuración reportada,https://link.springer.com/article/10.1007/s11219-025-09728-1,Resumen y sección de evaluación
+ART-159,kgcompass2025,KGCompass,Reparación,SWE-bench Lite,Incidencias resueltas,LLM directo,KGCompass,38.7,58.3,porcentaje,Mismo Claude-4 Sonnet; la intervención abarca todo el sistema,https://arxiv.org/html/2503.21710v3,Tabla 1
+ART-160,issue2test2026,Issue2Test,Reproducción con pruebas,SWT-bench Lite,Pruebas fail-to-pass,Auto-TDD,Issue2Test,21.7,30.4,porcentaje,Mismo conjunto de 276 incidencias; comparación de sistemas,https://arxiv.org/html/2503.16320v1,Tabla 2 de la versión abierta

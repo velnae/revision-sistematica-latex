@@ -1,416 +1,204 @@
 {
-  "fuentes_decisiones": {
-    "ACM Digital Library": {
-      "Excluido": 16,
-      "Incluido": 16
-    },
-    "IEEE Xplore": {
-      "Excluido": 32,
-      "Incluido": 58
-    },
-    "OpenAlex": {
-      "Excluido": 110,
-      "Incluido": 52
-    },
-    "arXiv": {
-      "Excluido": 200,
-      "Incluido": 0
-    }
+  "n_matriz": 294,
+  "estados": {
+    "Incluido histórico": 126,
+    "Preseleccionado": 33,
+    "Verificado en esta actualización": 19,
+    "Pendiente": 112,
+    "Excluido": 2,
+    "Indicio de no elegibilidad": 2
   },
-  "motivos": {
-    "EC2": 208,
-    "Duplicado": 60,
-    "EC4": 33,
-    "EC7": 22,
-    "EC5": 21,
+  "n_principal": 145,
+  "n_cribado": 484,
+  "cribado": {
+    "Incluido": 126,
+    "Excluido": 358
+  },
+  "duplicados_registrados": 60,
+  "motivos_originales": {
     "EC3": 11,
+    "EC4": 33,
+    "EC2": 208,
+    "EC7": 22,
+    "Duplicado": 60,
+    "EC5": 21,
     "Abstract no encontrado": 3
   },
-  "año": {
-    "2023": 1,
-    "2024": 10,
-    "2025": 38,
-    "2026": 77
+  "fuentes_ampliacion": {
+    "ACL Anthology": 14,
+    "ACM Digital Library": 16,
+    "SpringerLink": 1,
+    "MDPI": 1,
+    "DOI (fuente editorial)": 4,
+    "IEEE": 7,
+    "PMLR": 2,
+    "OpenReview": 2,
+    "arXiv": 117,
+    "AAAI": 1,
+    "www.ndss-symposium.org": 2,
+    "neurips.cc": 1
   },
-  "por_contexto": {
-    "Reparación y depuración de software": 34,
-    "Refactorización y evolución de software": 14,
-    "Asistencia al desarrollo y generación de código": 11,
-    "Seguridad de software": 10,
-    "Análisis y calidad del código": 10,
-    "Documentación y comprensión de software": 9,
-    "Requisitos, trazabilidad y gestión de incidencias": 8,
-    "DevOps, CI/CD y sistemas cloud/distribuidos": 8,
-    "Hardware, diseño electrónico y sistemas basados en modelos": 7,
-    "Pruebas y aseguramiento de calidad": 5,
-    "Educación y aprendizaje de programación": 4,
-    "Ciencia de datos y computación científica": 3,
-    "Aplicaciones móviles y multiplataforma": 2,
-    "Desarrollo de software industrial y automotriz": 1
-  },
-  "año_contexto": {
-    "Reparación y depuración de software": {
-      "2023": 0,
-      "2024": 3,
-      "2025": 9,
-      "2026": 22
+  "prueba_lexica_titulo": {
+    "historicos": {
+      "n": 126,
+      "tres_bloques": 6,
+      "ampliada": 14
     },
-    "Refactorización y evolución de software": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 5,
-      "2026": 9
-    },
-    "Asistencia al desarrollo y generación de código": {
-      "2023": 1,
-      "2024": 2,
-      "2025": 4,
-      "2026": 4
-    },
-    "Seguridad de software": {
-      "2023": 0,
-      "2024": 1,
-      "2025": 2,
-      "2026": 7
-    },
-    "Análisis y calidad del código": {
-      "2023": 0,
-      "2024": 1,
-      "2025": 3,
-      "2026": 6
-    },
-    "Documentación y comprensión de software": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 1,
-      "2026": 8
-    },
-    "Requisitos, trazabilidad y gestión de incidencias": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 2,
-      "2026": 6
-    },
-    "DevOps, CI/CD y sistemas cloud/distribuidos": {
-      "2023": 0,
-      "2024": 1,
-      "2025": 2,
-      "2026": 5
-    },
-    "Hardware, diseño electrónico y sistemas basados en modelos": {
-      "2023": 0,
-      "2024": 2,
-      "2025": 2,
-      "2026": 3
-    },
-    "Pruebas y aseguramiento de calidad": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 1,
-      "2026": 4
-    },
-    "Educación y aprendizaje de programación": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 2,
-      "2026": 2
-    },
-    "Ciencia de datos y computación científica": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 2,
-      "2026": 1
-    },
-    "Aplicaciones móviles y multiplataforma": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 2,
-      "2026": 0
-    },
-    "Desarrollo de software industrial y automotriz": {
-      "2023": 0,
-      "2024": 0,
-      "2025": 1,
-      "2026": 0
+    "verificados": {
+      "n": 19,
+      "tres_bloques": 0,
+      "ampliada": 7
     }
   },
-  "evidencia_contexto": {
-    "Reparación y depuración de software": {
-      "Propuesta de solución evaluada": 14,
-      "Estudio empírico": 11,
-      "Estudio empírico + propuesta de solución": 9,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
+  "anios": {
+    "2026": 80,
+    "2025": 47,
+    "2024": 14,
+    "2023": 3,
+    "2022": 1
+  },
+  "formatos": {
+    "conferencePaper": 91,
+    "journalArticle": 51,
+    "preprint": 3
+  },
+  "tareas": {
+    "Reparación": 38,
+    "Refactorización y migración": 24,
+    "Localización de fallos": 14,
+    "Incidencias y requisitos": 12,
+    "Comprensión y documentación": 11,
+    "Revisión y calidad": 11,
+    "Autocompletado": 10,
+    "Seguridad defensiva": 8,
+    "Asistencia técnica": 6,
+    "Pruebas": 5,
+    "Otros / indeterminado": 4,
+    "Configuración y observabilidad": 2
+  },
+  "familias": {
+    "lexica": 26,
+    "semantica": 65,
+    "estructural": 37,
+    "hibrida": 24,
+    "sin_asignar": 43
+  },
+  "escenarios": {
+    "entorno_publico": 48,
+    "entorno_industrial": 8,
+    "evaluacion_humana": 9,
+    "mencion_costo_tiempo_tokens": 34
+  },
+  "rubrica": {
+    "Modelo": {
+      "0": 22,
+      "1": 64,
+      "2": 59
     },
-    "Refactorización y evolución de software": {
-      "Propuesta de solución evaluada": 6,
-      "Estudio empírico": 6,
-      "Estudio empírico + propuesta de solución": 2,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
+    "Benchmark": {
+      "0": 17,
+      "1": 66,
+      "2": 62
     },
-    "Asistencia al desarrollo y generación de código": {
-      "Propuesta de solución evaluada": 3,
-      "Estudio empírico": 3,
-      "Estudio empírico + propuesta de solución": 5,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
+    "Recuperador": {
+      "0": 19,
+      "1": 95,
+      "2": 31
     },
-    "Seguridad de software": {
-      "Propuesta de solución evaluada": 5,
-      "Estudio empírico": 1,
-      "Estudio empírico + propuesta de solución": 3,
-      "Propuesta de solución sin evaluación": 1,
-      "Revisión de literatura": 0
+    "Comparador": {
+      "0": 38,
+      "1": 59,
+      "2": 48
     },
-    "Análisis y calidad del código": {
-      "Propuesta de solución evaluada": 4,
-      "Estudio empírico": 4,
-      "Estudio empírico + propuesta de solución": 2,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
+    "Validación": {
+      "0": 4,
+      "1": 126,
+      "2": 15
     },
-    "Documentación y comprensión de software": {
-      "Propuesta de solución evaluada": 2,
-      "Estudio empírico": 4,
-      "Estudio empírico + propuesta de solución": 3,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "Requisitos, trazabilidad y gestión de incidencias": {
-      "Propuesta de solución evaluada": 4,
-      "Estudio empírico": 3,
-      "Estudio empírico + propuesta de solución": 1,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "DevOps, CI/CD y sistemas cloud/distribuidos": {
-      "Propuesta de solución evaluada": 1,
-      "Estudio empírico": 1,
-      "Estudio empírico + propuesta de solución": 5,
-      "Propuesta de solución sin evaluación": 1,
-      "Revisión de literatura": 0
-    },
-    "Hardware, diseño electrónico y sistemas basados en modelos": {
-      "Propuesta de solución evaluada": 5,
-      "Estudio empírico": 1,
-      "Estudio empírico + propuesta de solución": 1,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "Pruebas y aseguramiento de calidad": {
-      "Propuesta de solución evaluada": 1,
-      "Estudio empírico": 3,
-      "Estudio empírico + propuesta de solución": 1,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "Educación y aprendizaje de programación": {
-      "Propuesta de solución evaluada": 1,
-      "Estudio empírico": 3,
-      "Estudio empírico + propuesta de solución": 0,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "Ciencia de datos y computación científica": {
-      "Propuesta de solución evaluada": 1,
-      "Estudio empírico": 1,
-      "Estudio empírico + propuesta de solución": 0,
-      "Propuesta de solución sin evaluación": 1,
-      "Revisión de literatura": 0
-    },
-    "Aplicaciones móviles y multiplataforma": {
-      "Propuesta de solución evaluada": 0,
-      "Estudio empírico": 1,
-      "Estudio empírico + propuesta de solución": 1,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 0
-    },
-    "Desarrollo de software industrial y automotriz": {
-      "Propuesta de solución evaluada": 0,
-      "Estudio empírico": 0,
-      "Estudio empírico + propuesta de solución": 0,
-      "Propuesta de solución sin evaluación": 0,
-      "Revisión de literatura": 1
+    "Artefactos": {
+      "0": 139,
+      "1": 3,
+      "2": 3
     }
   },
-  "tecnicas": {
-    "lexica": 22,
-    "semantica": 60,
-    "estructural": 28,
-    "hibrida": 21,
-    "sin_asignar": 39
-  },
-  "tecnicas_contexto": {
-    "Reparación y depuración de software": {
-      "lexica": 7,
-      "semantica": 16,
-      "estructural": 15,
-      "hibrida": 7,
-      "sin_asignar": 4
+  "sensibilidad": {
+    "Histórico": {
+      "n": 126,
+      "familias": {
+        "lexica": 22,
+        "semantica": 60,
+        "estructural": 28,
+        "hibrida": 21
+      },
+      "tareas": {
+        "Reparación": 33,
+        "Refactorización y migración": 23,
+        "Localización de fallos": 12,
+        "Incidencias y requisitos": 11,
+        "Comprensión y documentación": 11,
+        "Revisión y calidad": 10,
+        "Seguridad defensiva": 8,
+        "Asistencia técnica": 6,
+        "Pruebas": 4,
+        "Otros / indeterminado": 4,
+        "Autocompletado": 2,
+        "Configuración y observabilidad": 2
+      }
     },
-    "Refactorización y evolución de software": {
-      "lexica": 1,
-      "semantica": 7,
-      "estructural": 0,
-      "hibrida": 1,
-      "sin_asignar": 7
+    "Principal": {
+      "n": 145,
+      "familias": {
+        "lexica": 26,
+        "semantica": 65,
+        "estructural": 37,
+        "hibrida": 24
+      },
+      "tareas": {
+        "Reparación": 38,
+        "Refactorización y migración": 24,
+        "Localización de fallos": 14,
+        "Incidencias y requisitos": 12,
+        "Comprensión y documentación": 11,
+        "Revisión y calidad": 11,
+        "Autocompletado": 10,
+        "Seguridad defensiva": 8,
+        "Asistencia técnica": 6,
+        "Pruebas": 5,
+        "Otros / indeterminado": 4,
+        "Configuración y observabilidad": 2
+      }
     },
-    "Asistencia al desarrollo y generación de código": {
-      "lexica": 4,
-      "semantica": 8,
-      "estructural": 1,
-      "hibrida": 2,
-      "sin_asignar": 2
-    },
-    "Seguridad de software": {
-      "lexica": 1,
-      "semantica": 4,
-      "estructural": 1,
-      "hibrida": 0,
-      "sin_asignar": 4
-    },
-    "Análisis y calidad del código": {
-      "lexica": 1,
-      "semantica": 5,
-      "estructural": 0,
-      "hibrida": 1,
-      "sin_asignar": 5
-    },
-    "Documentación y comprensión de software": {
-      "lexica": 1,
-      "semantica": 2,
-      "estructural": 2,
-      "hibrida": 1,
-      "sin_asignar": 5
-    },
-    "Requisitos, trazabilidad y gestión de incidencias": {
-      "lexica": 0,
-      "semantica": 2,
-      "estructural": 3,
-      "hibrida": 1,
-      "sin_asignar": 4
-    },
-    "DevOps, CI/CD y sistemas cloud/distribuidos": {
-      "lexica": 2,
-      "semantica": 5,
-      "estructural": 2,
-      "hibrida": 4,
-      "sin_asignar": 1
-    },
-    "Hardware, diseño electrónico y sistemas basados en modelos": {
-      "lexica": 2,
-      "semantica": 6,
-      "estructural": 1,
-      "hibrida": 2,
-      "sin_asignar": 0
-    },
-    "Pruebas y aseguramiento de calidad": {
-      "lexica": 2,
-      "semantica": 2,
-      "estructural": 1,
-      "hibrida": 1,
-      "sin_asignar": 2
-    },
-    "Educación y aprendizaje de programación": {
-      "lexica": 0,
-      "semantica": 1,
-      "estructural": 1,
-      "hibrida": 0,
-      "sin_asignar": 2
-    },
-    "Ciencia de datos y computación científica": {
-      "lexica": 0,
-      "semantica": 1,
-      "estructural": 1,
-      "hibrida": 0,
-      "sin_asignar": 1
-    },
-    "Aplicaciones móviles y multiplataforma": {
-      "lexica": 1,
-      "semantica": 1,
-      "estructural": 0,
-      "hibrida": 1,
-      "sin_asignar": 1
-    },
-    "Desarrollo de software industrial y automotriz": {
-      "lexica": 0,
-      "semantica": 0,
-      "estructural": 0,
-      "hibrida": 0,
-      "sin_asignar": 1
+    "Reporte más explícito": {
+      "n": 79,
+      "familias": {
+        "lexica": 15,
+        "semantica": 44,
+        "estructural": 21,
+        "hibrida": 13
+      },
+      "tareas": {
+        "Reparación": 27,
+        "Refactorización y migración": 15,
+        "Localización de fallos": 9,
+        "Incidencias y requisitos": 6,
+        "Pruebas": 4,
+        "Seguridad defensiva": 4,
+        "Revisión y calidad": 4,
+        "Autocompletado": 3,
+        "Asistencia técnica": 3,
+        "Comprensión y documentación": 2,
+        "Configuración y observabilidad": 1,
+        "Otros / indeterminado": 1
+      }
     }
   },
-  "tecnicas_subgrupo": {
-    "lexica": 21,
-    "semantica": 58,
-    "estructural": 28,
-    "hibrida": 20,
-    "sin_asignar": 37
-  },
-  "contexto_subgrupo": {
-    "Reparación y depuración de software": 34,
-    "Refactorización y evolución de software": 14,
-    "Asistencia al desarrollo y generación de código": 11,
-    "Análisis y calidad del código": 10,
-    "Seguridad de software": 9,
-    "Documentación y comprensión de software": 9,
-    "Requisitos, trazabilidad y gestión de incidencias": 8,
-    "DevOps, CI/CD y sistemas cloud/distribuidos": 7,
-    "Hardware, diseño electrónico y sistemas basados en modelos": 7,
-    "Pruebas y aseguramiento de calidad": 5,
-    "Educación y aprendizaje de programación": 4,
-    "Aplicaciones móviles y multiplataforma": 2,
-    "Ciencia de datos y computación científica": 2
-  },
-  "metodologia": {
-    "Experimental cuantitativa": 73,
-    "Metodología mixta": 25,
-    "Experimental (enfoque no especificado)": 17,
-    "No especificada": 5,
-    "Cuantitativa (diseño no especificado)": 2,
-    "Cualitativa": 1,
-    "Revisión de literatura": 1,
-    "Estudio de caso (enfoque no especificado)": 1,
-    "Metodología mixta (propuesta no aplicada)": 1
-  },
-  "acceso": {
-    "sin registrar": 68,
-    "No": 55,
-    "Si": 3
-  },
-  "campos": {
-    "campo_benchmark": {
-      "con contenido": 110,
-      "vacío": 9,
-      "no aplicable": 4,
-      "sin detalle registrado": 3
-    },
-    "campo_metricas": {
-      "con contenido": 114,
-      "vacío": 10,
-      "sin detalle registrado": 2
-    },
-    "campo_instrumento": {
-      "con contenido": 122,
-      "vacío": 3,
-      "sin detalle registrado": 1
-    },
-    "campo_resultados": {
-      "con contenido": 121,
-      "vacío": 3,
-      "no aplicable": 2
-    },
-    "campo_limitaciones": {
-      "con contenido": 74,
-      "vacío": 28,
-      "sin detalle registrado": 21,
-      "no aplicable": 3
-    },
-    "campo_recuperacion": {
-      "no aplicable": 102,
-      "con contenido": 23,
-      "vacío": 1
-    }
-  }
+  "benchmarks_figura": [
+    "SWE-\nLite",
+    "Defects4J",
+    "SWE-\nVerified",
+    "CrossCodeEval",
+    "SWE-\nsin variante",
+    "BugsInPy"
+  ],
+  "contrastes": 6
 }

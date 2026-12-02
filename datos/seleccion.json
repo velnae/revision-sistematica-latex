@@ -1,0 +1,53 @@
+{
+  "n_matriz": 294,
+  "estados": {
+    "Incluido histórico": 126,
+    "Preseleccionado": 33,
+    "Verificado en esta actualización": 19,
+    "Pendiente": 112,
+    "Excluido": 2,
+    "Indicio de no elegibilidad": 2
+  },
+  "n_principal": 145,
+  "n_cribado": 484,
+  "cribado": {
+    "Incluido": 126,
+    "Excluido": 358
+  },
+  "duplicados_registrados": 60,
+  "motivos_originales": {
+    "EC3": 11,
+    "EC4": 33,
+    "EC2": 208,
+    "EC7": 22,
+    "Duplicado": 60,
+    "EC5": 21,
+    "Abstract no encontrado": 3
+  },
+  "fuentes_ampliacion": {
+    "ACL Anthology": 14,
+    "ACM Digital Library": 16,
+    "SpringerLink": 1,
+    "MDPI": 1,
+    "DOI (fuente editorial)": 4,
+    "IEEE": 7,
+    "PMLR": 2,
+    "OpenReview": 2,
+    "arXiv": 117,
+    "AAAI": 1,
+    "www.ndss-symposium.org": 2,
+    "neurips.cc": 1
+  },
+  "prueba_lexica_titulo": {
+    "historicos": {
+      "n": 126,
+      "tres_bloques": 6,
+      "ampliada": 14
+    },
+    "verificados": {
+      "n": 19,
+      "tres_bloques": 0,
+      "ampliada": 7
+    }
+  }
+}
